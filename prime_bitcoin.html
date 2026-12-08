@@ -1,0 +1,560 @@
+<!doctype html><html lang="es"><head>
+<link rel="icon" type="image/png" href="img/chacal-sello.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prime Bitcoin · Doberwhite Capital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"><style>
+/* Layout: marca Doberwhite (sitio oscuro, un solo tema): franjas a todo el ancho, columna de 1200px, bordes finos sin radio */
+:root{
+ --black:#113B2B;--deep:#143E2F;--card:#164031;
+ --line:rgba(187,203,194,.14);--line-soft:rgba(187,203,194,.07);
+ --silver:#98B2A3;--silver-lt:#C0D0C7;--faint:rgba(176,201,188,.82);
+ --white:#F5F2EC;--gold:#C9A45C;--gold-d:#A8833F;--green:#5FD39A;--red:#D95858;--ink:#1A1408;
+ --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+ --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ color-scheme:dark;
+}
+body{background:var(--black);color:var(--white);font-family:var(--body);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),clamp(16px,5vw,64px));padding-right:max(16px,env(safe-area-inset-right,0px),clamp(16px,5vw,64px))}
+.em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--silver-lt);text-transform:none}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--silver-lt);font-weight:500;margin:0}
+h1,h2{font-family:var(--display);font-weight:500;text-transform:uppercase;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,54px);line-height:1.04}
+.lead{color:var(--silver);font-size:clamp(15px,1.6vw,18px);max-width:62ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:1px solid var(--gold);color:var(--gold);font:500 12px var(--body);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;background:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn-solid{background:var(--gold);color:var(--ink)}
+.btn-solid:hover{background:var(--gold-d);border-color:var(--gold-d);color:#113B2C}
+.btn-ghost{border-color:var(--line);color:var(--white)}
+.btn-ghost:hover{background:none;border-color:var(--white);color:var(--white)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chips button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav.top{border-bottom:1px solid var(--line-soft);background:var(--black)}
+nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+.mark{font-weight:600;letter-spacing:.32em;font-size:14px}
+.mark span{color:var(--silver);font-weight:400}
+nav.top .links{display:flex;gap:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);flex-wrap:wrap}
+nav.top .links a:hover,nav.top .links a[aria-current]{color:var(--white)}
+.section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line-soft)}
+.num{font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.disc{font-size:11.5px;color:var(--faint);line-height:1.65;max-width:90ch;margin:0}
+footer{border-top:1px solid var(--line-soft);padding-block:32px 48px}
+footer .wrap{display:grid;gap:12px}
+svg text{font-family:var(--body);font-size:11px;fill:var(--silver)}
+/* tabla */
+.tbl{overflow-x:auto;border:1px solid var(--line-soft)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);font-weight:500;text-align:right;padding:14px 14px;border-bottom:1px solid var(--line);background:var(--deep)}
+td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--line-soft);font-size:14px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{background:var(--card);font-weight:500;border-top:1px solid var(--line)}
+td small{color:var(--faint);font-size:11px}
+/* controles */
+.ctl{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;padding:24px;border:1px solid var(--line-soft);background:var(--deep)}
+.ctl label{display:grid;gap:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);font-weight:500}
+.ctl input,.ctl select{font:400 26px var(--display);width:190px;background:var(--black);color:var(--white);border:1px solid var(--line);padding:8px 12px;border-radius:0}
+.ctl select{width:170px;font-size:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:400 12px var(--body);letter-spacing:.06em;background:none;color:var(--silver-lt);border:1px solid var(--line);padding:10px 14px;cursor:pointer}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.fixed{font:400 26px var(--display);color:var(--gold);padding:8px 0}
+/* cifras */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.stat{background:var(--card);padding:26px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stat b{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--white)}
+.stat span{color:var(--faint);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.aviso{border-left:2px solid var(--gold);background:rgba(201,164,92,.07);padding:12px 16px;font-size:12.5px;line-height:1.55;color:var(--silver-lt);max-width:72ch;margin:0}
+.tag{display:inline-block;align-self:flex-start;font-size:9.5px;letter-spacing:.2em;font-weight:600;color:var(--gold);border:1px solid rgba(201,164,92,.45);padding:3px 7px;font-style:normal}
+.btn{box-sizing:border-box}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(17,59,43,.94);backdrop-filter:blur(12px)}
+nav.top .wrap{flex-wrap:nowrap}
+nav.top .links a.hl{color:var(--gold)}
+.mm{display:none;position:relative}
+.mm summary{list-style:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);color:var(--white);cursor:pointer;font-size:18px;line-height:1}
+.mm summary::-webkit-details-marker{display:none}
+.mm[open] summary{border-color:var(--gold);color:var(--gold)}
+.mm-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:min(80vw,270px);background:rgba(17,59,43,.98);border:1px solid var(--line);box-shadow:0 22px 70px rgba(13,54,39,.55);padding:6px;z-index:60}
+.mm-panel a{display:block;padding:14px;border-bottom:1px solid var(--line-soft);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
+.mm-panel a:last-child{border-bottom:0}
+.mm-panel a[aria-current]{color:var(--white)}
+.mm-panel a.hl{color:var(--gold)}
+@media (max-width:760px){nav.top .links{display:none}.mm{display:block}nav.top .wrap{padding-block:12px}}
+@media (max-width:640px){
+ .tbl{border:0;overflow:visible}
+ .tbl table{min-width:0;display:block}
+ .tbl tr:first-child{display:none}
+ .tbl tbody{display:grid;gap:10px}
+ .tbl tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border:1px solid var(--line-soft);background:var(--card);padding:4px 16px 12px}
+ .tbl td{display:grid;gap:2px;align-content:start;padding:9px 0 0;font-size:15px;white-space:normal;text-align:left;border:0}
+ .tbl td::before{content:attr(data-l);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);line-height:1.35}
+ .tbl td:first-child{grid-column:1/-1;font-family:var(--display);font-size:22px;font-weight:500;color:var(--white);padding:10px 0 6px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:baseline}
+ .tbl td:first-child::before{content:none}
+ .tbl tr.tot{border-color:rgba(201,164,92,.45)}
+ .tbl tr.tot td{background:none;border-top:0}
+ .ctl{padding:18px;gap:18px}
+ .ctl label{width:100%}
+ .ctl input,.ctl select{width:100%}
+ .chips button{flex:1 1 calc(33% - 6px);padding:12px 6px}
+ .stat{padding:20px 16px}
+ .stat b{font-size:clamp(24px,7.2vw,34px)}
+ .stat span{font-size:9.5px;letter-spacing:.1em}
+ .btn{justify-content:center}
+ .cta-row .btn{width:100%}
+}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(48px,7vw,96px);
+ background:radial-gradient(circle at 78% 36%,rgba(201,164,92,.13),transparent 30%),radial-gradient(circle at 84% 80%,rgba(192,208,199,.07),transparent 30%),linear-gradient(135deg,#113B2B 0%,#133D2D 54%,#113B2B 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(rgba(192,208,199,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(192,208,199,.08) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0D3627 40%);mask-image:linear-gradient(90deg,transparent 0%,#0D3627 40%)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-copy{display:grid;gap:22px;min-width:0}
+.hero h1{font-size:clamp(40px,6.2vw,78px);line-height:.95;letter-spacing:-.03em}
+.hero h1 .em{display:block;font-size:.6em;line-height:1.05;margin-top:.12em;letter-spacing:-.01em}
+.micro{font-size:12px;color:var(--faint);letter-spacing:.03em;margin:0;max-width:56ch}
+.curve{border:1px solid var(--line-soft);background:rgba(22,64,49,.72);padding:22px 22px 14px;display:grid;gap:10px;min-width:0}
+.curve .k{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.curve .k b{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(30px,3.6vw,44px);color:var(--white);line-height:1}
+.curve .k span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.curve svg{width:100%;height:auto;display:block}
+.sec-head{display:grid;gap:16px;margin-bottom:36px}
+.bars-box{border:1px solid var(--line-soft);background:var(--deep);padding:22px;overflow-x:auto}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--silver);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.note{color:var(--silver);font-size:13.5px;max-width:84ch;margin:14px 0 0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.rule{background:var(--black);padding:26px 24px;min-width:0;display:grid;gap:6px;align-content:start}
+.rule small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.rule b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.rule p{margin:0;color:var(--silver);font-size:13.5px}
+.two-col{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.asim{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.dual div{background:var(--card);padding:28px 26px;display:grid;gap:8px;align-content:start}
+.dual b{font-family:var(--display);font-style:italic;font-weight:500;font-size:32px;line-height:1.1}
+.dual p{margin:0;color:var(--silver);font-size:14px}
+.dual .tag{justify-self:start}
+.simbox{border:1px solid rgba(201,164,92,.45);background:linear-gradient(135deg,rgba(201,164,92,.09),rgba(22,64,49,.9) 60%);padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center}
+.simbox h2{font-size:clamp(30px,4.4vw,48px)}
+.simbox .q{display:grid;gap:14px}
+.simbox .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);font-weight:500}
+.simbox .chips button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:var(--gold)}
+.simbox select{font:400 20px var(--display);background:var(--black);color:var(--white);border:1px solid var(--line);padding:8px 12px;border-radius:0;width:100%;max-width:220px}
+.simres{border:1px solid var(--line-soft);background:var(--black);padding:22px;display:grid;gap:6px;justify-items:start}
+.simres .big{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--gold)}
+.simres .sub{font-size:14px;color:var(--silver-lt)}
+.simres .dd{font-size:12.5px;color:var(--faint)}
+.ybars{display:none}
+.ybar{display:grid;grid-template-columns:58px 1fr 84px;gap:10px;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.ybar:last-child{border-bottom:0}
+.ybar i{display:block;height:14px;background:var(--gold)}
+.ybar b{font-weight:500;text-align:right;color:var(--white);white-space:nowrap}
+.ybar.tot{margin-top:6px;border-top:1px solid rgba(201,164,92,.45);padding-top:12px;color:var(--gold)}
+.ybar.tot b{color:var(--gold);font-family:var(--display);font-style:italic;font-size:22px}
+.stick{display:none}
+@media (max-width:900px){.hero-in,.two-col,.simbox{grid-template-columns:1fr}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.dual{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .bars-box svg{display:none}.ybars{display:block}.bars-box{padding:16px;overflow:visible}
+ .simbox select{max-width:none}
+ .dual .btn{justify-self:stretch!important;letter-spacing:.12em}
+ .stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(17,59,43,.95);border-top:1px solid var(--line);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .25s}
+ .stick.on{transform:none}
+ .stick a{flex:1;justify-content:center}
+ footer{padding-bottom:96px}
+ .hero h1{font-size:clamp(36px,10vw,48px)}
+}
+@media (max-width:560px){.rules{grid-template-columns:1fr}}
+.dw-seal{height:30px;width:auto;display:inline-block;vertical-align:middle;margin-right:12px;flex:none}
+
+/* ===== CAPA DE MARCA · DOBERWHITE CAPITAL (chacal) ===== */
+h1,h2{text-transform:none;font-weight:400;letter-spacing:-.01em}
+.em{color:#E3C98F}
+.eyebrow{color:#C9A45C;font-weight:600;font-size:12px;letter-spacing:.22em}
+.btn-solid{color:#0E3B2E}
+.hero h1{font-size:clamp(46px,6.6vw,86px)}
+.stat b,.dual b,.curve .k b{color:#F3EFE6}
+.marfil,.papiro{--black:#FAF6EC;--card:#FAF6EC;--deep:#EFE8DA;--white:#0E3B2E;--silver:#3E5A4E;--silver-lt:#2F4A3E;--faint:#5E6B5E;--line:rgba(14,59,46,.22);--line-soft:rgba(14,59,46,.12);--gold:#8A6A2E;color:#0E3B2E;border-top:0}
+.marfil{background:#F3EFE6}
+.papiro{background:#F1E8D2;background-image:radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.8),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(201,164,92,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(120,95,50,.035) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(120,95,50,.03) 0 3px,transparent 3px 9px)}
+.marfil .em,.papiro .em,.marfil .eyebrow,.papiro .eyebrow{color:#8A6A2E}
+.marfil .stat b{color:#0E3B2E}.papiro .rule{background:rgba(250,246,236,.7)}
+.papiro .rules{background:rgba(14,59,46,.12)}
+.marfil .tag,.papiro .tag{color:#8A6A2E;border-color:rgba(138,106,46,.5)}
+footer{background:#0B3326}
+@media(max-width:760px){.mark img:last-child{height:16px!important}.mark img:first-child{height:42px!important}}
+
+/* ===== CAPA DE MOVIMIENTO · DOBERWHITE CAPITAL ===== */
+.dwr{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.dwr.in{opacity:1;transform:none}
+.dw-ping{transform-box:fill-box;transform-origin:center;animation:dwPing 2.8s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes dwPing{0%{transform:scale(1);opacity:.75}100%{transform:scale(4.4);opacity:0}}
+@keyframes dwBreath{0%,100%{opacity:.55}50%{opacity:1}}
+.dw-scrub{pointer-events:none;opacity:0;transition:opacity .2s}
+.dw-scrub.on{opacity:1}
+.dw-hit{cursor:crosshair}
+svg.dw-touch{touch-action:pan-y}
+.dw-bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.3s cubic-bezier(.2,.75,.15,1)}
+.go .dw-bar{transform:none}
+.dw-fade{opacity:0;transition:opacity .9s ease 1s}
+.go .dw-fade{opacity:1}
+.ybars.dwp .ybar i{transition:width 1.3s cubic-bezier(.2,.75,.15,1)}
+.dw-stagger>*{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.dw-stagger.in>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.dwr,.dw-stagger>*{opacity:1!important;transform:none!important;transition:none!important}.dw-ping{animation:none;opacity:0}.dw-bar{transform:none}.dw-fade{opacity:1}}
+
+.bal{margin:30px 0 0;display:grid;gap:12px}
+.bal svg{width:100%;height:auto;display:block;max-width:520px;overflow:visible}
+.bal svg text{fill:#3E5A4E}
+.bal figcaption{font-size:13.5px;line-height:1.55;color:#3E5A4E;max-width:52ch}
+.bal .bal-k{display:flex;align-items:center;justify-content:space-between;max-width:520px;gap:14px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8A6A2E;font-weight:600}
+.bal button{all:unset;cursor:pointer;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#0E3B2E;border-bottom:1px solid rgba(14,59,46,.35);padding-bottom:2px}
+.bal button:hover{color:#8A6A2E;border-color:#8A6A2E}
+
+/* ===== MATIZ DE PRIMERA VISTA ===== */
+html,body{margin:0}
+.hero{background:radial-gradient(900px 520px at 82% 8%,rgba(227,201,143,.13),transparent 62%),radial-gradient(700px 500px at 8% 100%,rgba(69,92,123,.16),transparent 65%),linear-gradient(180deg,#0B2620 0%,#0E2C24 60%,#10302A 100%)!important;border-bottom:1px solid rgba(201,164,92,.35)}
+.hero::before{opacity:.12}
+.curve{background:#F3ECDD;background-image:radial-gradient(ellipse at 15% 0%,rgba(255,251,240,.9),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(201,164,92,.16),transparent 60%),repeating-linear-gradient(0deg,rgba(120,95,50,.03) 0 2px,transparent 2px 5px);border:1px solid rgba(201,164,92,.55);box-shadow:0 30px 80px rgba(5,20,15,.45);--silver:#3E5A4E;--faint:#5E6B5E;--line-soft:rgba(14,59,46,.12)}
+.curve .k b{color:#0E3B2E!important}.curve .k span,.curve .micro{color:#5E6B5E}
+.curve .tag{color:#8A6A2E;border-color:rgba(138,106,46,.5)}
+#h-svg>line{stroke:rgba(14,59,46,.28)}#h-svg>polyline:first-of-type{stroke:#A8833F}
+</style></head><body>
+<nav class="top"><div class="wrap"><a class="mark" href="index.html" style="display:inline-flex;align-items:center;gap:12px"><img src="img/chacal-sello.png" alt="" style="height:52px;width:auto"><img src="img/wordmark-dorado.png" alt="Doberwhite Capital" style="height:21px;width:auto"></a><div class="links"><a href="copytrading_PRIME.html" >Prime Index</a><a href="prime_bitcoin.html" aria-current="page">Prime Bitcoin</a><a href="simulador_copytrading.html" class="hl">Simulación Prime</a><a href="ahorro.html">Modo ahorro</a><a href="https://www.doberwhite.com">doberwhite.com</a></div><details class="mm"><summary aria-label="Abrir menú">☰</summary><div class="mm-panel"><a href="copytrading_PRIME.html" >Prime Index</a><a href="prime_bitcoin.html" aria-current="page">Prime Bitcoin</a><a href="simulador_copytrading.html" class="hl">Simulación Prime</a><a href="ahorro.html">Modo ahorro</a><a href="https://www.doberwhite.com">doberwhite.com</a></div></details></div></nav>
+<header class="hero"><div class="wrap hero-in">
+ <div class="hero-copy">
+  <p class="eyebrow">Investigación Doberwhite · Bitcoin</p>
+  <h1>Prime Bitcoin: <span class="em">la misma disciplina, otro mercado</span></h1>
+  <p class="aviso">Resultados simulados con datos históricos (backtest), enero de 2022 a diciembre de 2026. Prime Bitcoin no tiene cuenta real ni se ofrece como servicio: es una demostración de nuestro trabajo de investigación. Rentabilidades pasadas no garantizan resultados futuros. Los CFD sobre criptomonedas son productos complejos, muy volátiles y con alto riesgo de pérdida.</p>
+  <p class="lead">Una estrategia sistemática sobre Bitcoin, construida con el mismo método que Prime Index: reglas fijas, stop en cada operación y riesgo base de 2 % por operación. La publicamos para mostrar cómo investigamos, con todas sus métricas.</p>
+  <div class="cta-row"><a class="btn btn-solid" href="#simula">Simula con un capital de ejemplo ↓</a><a class="btn btn-ghost" href="#resultados">Ver resultados año a año</a></div>
+ </div>
+ <figure class="curve" style="margin:0"><div class="k"><div><span>Backtest ene 2022 – dic 2026 · riesgo base 2 %</span><br><b id="h-fin">—</b></div><span class="tag">Backtest</span></div>
+ <svg id="h-svg" viewBox="0 0 560 250" role="img" aria-label="Resultado acumulado simulado de Prime Bitcoin en porcentaje, 2022 a 2026"></svg>
+ <span class="micro">Simulación con datos históricos de mercado. Ver nota al pie.</span></figure>
+</div></header>
+
+<section class="section" style="border-top:0;padding-top:0"><div class="wrap">
+ <div class="stats" id="stats"></div>
+</div></section>
+
+<section class="section" id="simula" style="padding-top:0;border-top:0"><div class="wrap">
+ <div class="simbox">
+  <div class="q">
+   <p class="eyebrow" style="color:var(--gold)">Simulación histórica</p>
+   <h2>¿Cómo habría ido <span class="em">con tu capital?</span></h2>
+   <span class="lbl">Capital inicial de ejemplo (USD)</span>
+   <div class="chips" id="q-m" role="group" aria-label="Capital de ejemplo"><button data-v="500">500</button><button data-v="1000">1.000</button><button data-v="5000" aria-pressed="true">5.000</button><button data-v="10000">10.000</button><button data-v="25000">25.000</button></div>
+   <label class="lbl" for="q-d">Desde</label>
+   <select id="q-d"><option value="2022-01">ene 2022</option><option value="2023-01">ene 2023</option><option value="2024-01">ene 2024</option><option value="2025-01">ene 2025</option></select>
+  </div>
+  <div style="display:grid;gap:14px">
+   <div class="simres" aria-live="polite"><span class="tag">Backtest</span><span class="big" id="q-b">—</span><span class="sub" id="q-s"></span><span class="dd" id="q-dd"></span></div>
+   <div class="cta-row"><a class="btn btn-ghost" href="#resultados">Ver resultados año a año ↓</a><a class="btn btn-ghost" href="copytrading_PRIME.html">Ver Prime Index →</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section marfil"><div class="wrap two-col">
+ <div class="sec-head" style="margin:0"><p class="eyebrow">La lógica del sistema</p><h2>Gana menos veces, <span class="em">pero gana más</span></h2>
+ <p class="lead">Como Prime Index, Prime Bitcoin no busca acertar siempre. En Bitcoin la asimetría es aún mayor: muchas pérdidas pequeñas y acotadas, y pocas tendencias largas que pagan el resto.</p></div>
+ <div class="stats asim" id="asim"></div>
+</div></section>
+
+<section class="section" id="resultados"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow">Año a año</p><h2>Cinco años <span class="em">de resultados</span></h2>
+ <p class="lead" id="yr-lead"></p></div>
+ <div class="bars-box"><svg id="bars" viewBox="0 0 1060 320" width="100%" style="min-width:680px" role="img" aria-label="Resultado anual simulado de Prime Bitcoin"></svg>
+ <div class="ybars" id="ybars"></div>
+ <div class="legend"><span><i style="background:var(--gold)"></i>Resultado anual</span><span id="leg-n"></span></div></div>
+ <p class="note">Simulación con datos históricos de mercado, enero de 2022 a diciembre de 2026. Sin resultados reales.</p>
+ <div class="dual" style="margin-top:28px"><div><span class="tag">Backtest + real</span><b>Prime Index</b><p>Nuestra estrategia principal sobre el Nasdaq 100, con backtest desde 2020 y resultados reales de la cuenta modelo desde septiembre de 2026.</p><a class="btn btn-ghost" style="justify-self:start;margin-top:8px" href="copytrading_PRIME.html">Ver Prime Index →</a></div><div><span class="tag">Servicio</span><b>Revisión de estrategias</b><p>Aplicamos este mismo método de investigación a la estrategia que tú operas: prueba ciega, métricas completas y un informe técnico.</p><a class="btn btn-ghost" style="justify-self:start;margin-top:8px" href="index.html#servicios">Ver servicios →</a></div></div>
+</div></section>
+
+<section class="section papiro" id="reglas"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow">Principios del sistema</p><h2>Cómo opera <span class="em">Prime Bitcoin</span></h2>
+ <p class="lead">Un sistema programado que ejecuta siempre las mismas reglas, sin decisiones manuales.</p></div>
+ <div class="rules">
+  <div class="rule"><small>Activo</small><b>Bitcoin</b><p>Opera únicamente Bitcoin contra el dólar, en compras y en ventas.</p></div>
+  <div class="rule"><small>Estilo</small><b>Tendencia</b><p>Busca sumarse a los movimientos de fondo del mercado. Las operaciones pueden durar varios días.</p></div>
+  <div class="rule"><small>Stop loss</small><b>En cada operación</b><p>Cada operación entra con su stop definido, que se adapta a la volatilidad de Bitcoin. El riesgo base es de 2 % del capital por operación.</p></div>
+  <div class="rule"><small>Salida</small><b>Stop que acompaña</b><p>No tiene objetivo fijo: cuando la operación avanza a favor, el stop la acompaña para proteger la ganancia.</p></div>
+  <div class="rule"><small>Exposición</small><b>Según el ciclo</b><p>Ajusta el riesgo de cada operación según la fase del ciclo de mercado de Bitcoin: entre 1 % y 3 % del capital.</p></div>
+  <div class="rule"><small>Límites</small><b>Exposición acotada</b><p>Tope de tamaño por operación. Sin martingala ni promedios: nunca se agrega a una operación perdedora.</p></div>
+ </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow">Transparencia</p><h2>Qué es <span class="em">y qué no es</span></h2></div>
+ <div class="dual">
+  <div><span class="tag">Backtest</span><b>Ene 2022 – dic 2026</b><p>Simulación de las reglas actuales sobre datos históricos reales de Bitcoin, con comisión de 0,05 % por lado y riesgo base de 2 % por operación, ajustado entre 1 % y 3 % según el ciclo.</p></div>
+  <div><span class="tag">Demostración</span><b>No es un servicio</b><p>Prime Bitcoin no tiene cuenta real ni se puede copiar. Lo mostramos como ejemplo del método con que investigamos y evaluamos estrategias.</p></div>
+ </div>
+</div></section>
+<div class="stick" id="stick"><a class="btn btn-solid" href="#simula">Simular con un capital de ejemplo ↑</a></div>
+<footer><div class="wrap">
+<p class="disc"><b>Solo backtest.</b> Las cifras provienen de una simulación de la estrategia Prime Bitcoin con datos históricos reales de Bitcoin, desde enero de 2022 hasta diciembre de 2026, con riesgo base de 2 % por operación (entre 1 % y 3 % según la fase del ciclo) y comisión de 0,05 % por lado: <span id="n-bt"></span> operaciones simuladas.<span id="n-re" hidden></span><span id="f-re" hidden></span> No incluyen costos de financiamiento diario (swap) ni deslizamientos, que en una cuenta real reducirían el resultado. Prime Bitcoin no tiene resultados reales ni se ofrece como servicio. Rentabilidades pasadas, reales o simuladas, no garantizan resultados futuros.</p>
+<p class="disc">Los CFD sobre criptomonedas son productos complejos, apalancados y muy volátiles, con alto riesgo de perder dinero, incluida la totalidad del capital.</p>
+<p class="disc"><b>Contenido informativo y educativo. No constituye recomendación ni asesoría de inversión. Doberwhite Capital no presta servicios de asesoría de inversión en los términos de la Ley N° 21.521 (Ley Fintec) ni está inscrita en el Registro de Prestadores de Servicios Financieros de la CMF.</b></p>
+<p class="disc">© Doberwhite Capital · Santiago de Chile</p></div></footer>
+<script>
+const R=[["2022-01-24",0.035016],["2022-02-10",0.016255],["2022-02-21",-0.018049],["2022-02-22",-0.000517],["2022-02-22",-0.018773],["2022-02-24",0.003779],["2022-03-30",0.012021],["2022-03-30",0.014432],["2022-04-13",-0.002266],["2022-04-18",-0.001081],["2022-04-18",-0.008069],["2022-05-13",0.141658],["2022-06-19",0.188215],["2022-06-19",0.117233],["2022-06-30",-0.0283],["2022-07-10",-0.01022],["2022-07-21",0.003863],["2022-07-30",-0.002132],["2022-07-31",-0.010302],["2022-08-09",-0.010359],["2022-08-15",-0.004572],["2022-08-15",-0.005321],["2022-08-21",-0.00988],["2022-08-29",0.006123],["2022-08-31",-0.010287],["2022-09-07",-0.006888],["2022-09-19",-0.010289],["2022-10-13",-0.010431],["2022-10-27",0.002927],["2022-10-30",-0.006314],["2022-10-30",-0.005058],["2022-11-02",-0.032072],["2022-11-10",0.006065],["2022-12-15",0.016597],["2022-12-20",-0.010555],["2023-01-18",0.689748],["2023-02-12",-0.002169],["2023-02-16",-0.030973],["2023-03-12",0.019004],["2023-03-12",0.023315],["2023-03-12",0.024819],["2023-03-12",0.028361],["2023-03-12",0.018835],["2023-03-21",0.084963],["2023-03-30",-0.016402],["2023-04-14",0.006976],["2023-04-24",0.003381],["2023-04-24",0.001993],["2023-04-25",-0.000117],["2023-04-25",-0.010433],["2023-04-26",-0.030977],["2023-05-02",-0.010311],["2023-05-10",-0.003748],["2023-05-13",0.005996],["2023-05-29",-0.031451],["2023-05-31",-0.031515],["2023-06-06",-0.010439],["2023-06-11",-0.004163],["2023-06-15",-0.010386],["2023-06-25",0.175001],["2023-06-25",0.118162],["2023-07-04",-0.014725],["2023-07-06",-0.031481],["2023-07-26",-0.003671],["2023-08-01",-0.009027],["2023-08-23",0.056508],["2023-08-30",-0.031354],["2023-11-16",-0.031031],["2023-12-10",0.200531],["2023-12-10",0.159435],["2023-12-10",0.12078],["2023-12-26",-0.031048],["2024-01-03",-0.01928],["2024-01-09",-0.030758],["2024-02-13",0.136217],["2024-03-05",0.279105],["2024-03-14",-0.003244],["2024-04-04",-0.010293],["2024-04-09",-0.031026],["2024-05-19",0.003912],["2024-05-19",0.00184],["2024-05-22",0.040798],["2024-05-22",0.015826],["2024-05-28",-0.031384],["2024-06-06",-0.010705],["2024-06-17",-0.010346],["2024-07-18",0.01964],["2024-07-21",-0.005008],["2024-07-27",-0.031362],["2024-07-29",-0.031081],["2024-08-01",-0.01029],["2024-08-26",-0.013235],["2024-08-26",-0.004684],["2024-08-27",-0.03009],["2024-08-29",-0.009279],["2024-09-22",0.005035],["2024-09-29",0.017272],["2024-10-04",-0.005036],["2024-10-04",-0.005129],["2024-10-21",0.045223],["2024-10-31",0.025833],["2024-11-14",0.147386],["2024-12-05",-0.030825],["2024-12-18",-0.006574],["2024-12-18",-0.031763],["2024-12-30",-0.003081],["2024-12-30",-0.009173],["2025-01-07",-0.031351],["2025-01-13",-0.010339],["2025-01-20",-0.030731],["2025-02-03",-0.010261],["2025-03-01",0.031343],["2025-04-07",-0.00859],["2025-04-27",0.04085],["2025-05-03",0.020303],["2025-05-12",0.057934],["2025-05-23",-0.002599],["2025-06-12",-0.031598],["2025-07-15",0.075916],["2025-08-14",-0.031419],["2025-08-22",-0.001793],["2025-09-01",0.001254],["2025-09-02",-0.010554],["2025-09-24",-0.005456],["2025-09-24",-0.008622],["2025-10-07",0.078817],["2025-10-12",-0.003809],["2025-11-05",-0.030935],["2025-11-07",-0.010321],["2025-11-07",-0.031619],["2025-11-19",0.063679],["2025-12-16",-0.031083],["2026-01-06",0.010843],["2026-01-06",0.006155],["2026-01-06",-0.004746],["2026-01-23",-0.018431],["2026-01-26",-0.031409],["2026-02-06",0.166748],["2026-02-20",-0.030966],["2026-02-23",-0.031046],["2026-04-12",0.002174],["2026-04-16",0.004136],["2026-04-18",-0.003128],["2026-04-23",-0.001792],["2026-04-27",-0.010545],["2026-05-04",-0.010505],["2026-05-23",-0.03141],["2026-06-07",0.173039],["2026-06-07",0.173866],["2026-06-25",-0.030971],["2026-08-25",0.061073],["2026-09-04",-0.008692],["2026-09-23",0.003787],["2026-10-02",-0.01039],["2026-11-01",-0.004674],["2026-11-04",-1e-05],["2026-11-04",-0.001486],["2026-12-07",0.039146]];
+const FEE=0;
+const nf=(x,d=0)=>Number(x).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=x=>(x<0?'−':'')+'USD '+nf(Math.abs(Math.round(x)));
+const pct=(x,d=1)=>(x>0?'+':x<0?'−':'')+nf(Math.abs(x*100),d)+' %';
+/* simulación del backtest: costo de desempeño hipotético sobre nuevos máximos */
+function sim(ini,desde,apo,fee){
+  apo=apo||0; if(fee===undefined)fee=FEE;
+  let b=ini,hwm=ini,pk=ini,dd=0,mes=null,mb=ini,aport=ini;
+  const Y={},M=[],curva=[];
+  const anio=y=>Y[y]||(Y[y]={y,ini:b,fee:0,gc:0,fin:b,pk:b,dd:0,ap:0,mp:0,mn:0,apAcum:aport});
+  function cierre(m){
+    const y=Y[m.slice(0,4)];
+    let f=0; if(b>hwm){y.gc+=b-hwm;f=(b-hwm)*fee;b-=f;hwm=b;}
+    y.fee+=f; y.fin=b; y.apAcum=aport;
+    const r=(b-mb)/mb; M.push([m,r]); if(r>0)y.mp++; else y.mn++;
+    curva.push([m,b,aport]);
+  }
+  for(const [d,x] of R){
+    if(d<desde)continue;
+    const m=d.slice(0,7);
+    if(m!==mes){
+      if(mes)cierre(mes);
+      const y=anio(m.slice(0,4));
+      if(mes&&apo){b+=apo;hwm+=apo;aport+=apo;pk+=apo;y.ap+=apo;}
+      mes=m; mb=b;
+    }
+    b*=1+x;
+    if(b>pk)pk=b; dd=Math.max(dd,1-b/pk);
+    const y=Y[m.slice(0,4)]; if(b>y.pk)y.pk=b; y.dd=Math.max(y.dd,1-b/y.pk);
+  }
+  if(mes)cierre(mes);
+  const anos=Object.values(Y);
+  
+  anos.forEach(y=>{y.ini=Math.round(y.ini);y.fin=Math.round(y.fin);y.gc=Math.round(y.gc);y.fee=Math.round(y.gc*fee);y.ap=Math.round(y.ap);
+    y.neta=y.fin-y.ini-y.ap; y.bruta=y.neta+y.fee; y.rn=y.neta/(y.ini+y.ap/2); y.rb=y.bruta/(y.ini+y.ap/2);});
+  return {b:Math.round(b),dd,anos,M,curva,aport,fee:anos.reduce((s,y)=>s+y.fee,0),gc:anos.reduce((s,y)=>s+y.gc,0)};
+}
+
+const S=sim(10000,'2022-01');
+const FR=R.filter(r=>r[0]>='9999'),UF=R[R.length-1][0],MESL=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],fUlt=(+UF.slice(8))+' de '+MESL[+UF.slice(5,7)-1]+' de '+UF.slice(0,4);
+{const rs=S.anos.map(a=>a.rn),mpos=S.M.filter(m=>m[1]>0).length,peor=Math.min(...S.M.map(m=>m[1]));
+ document.getElementById('yr-lead').textContent=`Resultado de cada año del backtest. No todos los años son iguales: van de ${pct(Math.min(...rs),0)} a ${pct(Math.max(...rs),0)}. También hay meses negativos: ${mpos} de ${S.M.length} meses terminaron en positivo, y el peor mes fue ${pct(peor)}.`;
+ document.getElementById('leg-n').textContent=`* 2022 desde la primera operación (enero) · 2026 al ${fUlt}`;
+ document.getElementById('n-bt').textContent=nf(R.length-FR.length);document.getElementById('n-re').textContent=nf(FR.length);document.getElementById('f-re').textContent=fUlt;}
+const tn=S.b/10000-1;
+document.getElementById('h-fin').textContent=pct(tn,0);
+const anosN=S.anos.length, meses=S.M.length, mp=S.M.filter(m=>m[1]>0).length;
+const yrs=(Date.parse(UF)-Date.parse(R[0][0].slice(0,7)+'-01'))/31557600000, cagr=Math.pow(S.b/10000,1/yrs)-1;
+const pos=S.anos.filter(y=>y.neta>0).length;
+document.getElementById('stats').innerHTML=[
+ [pct(cagr,0),'Rentabilidad anual promedio (compuesta)'],
+ [pos+' de '+anosN,'Años en positivo'],
+ [mp+' de '+meses,'Meses en positivo ('+nf(mp/meses*100,0)+' %)'],
+ ['−'+nf(S.dd*100,0)+' %','Mayor caída desde un máximo, en todo el período']
+].map(s=>`<div class="stat"><span class="tag">Backtest</span><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+const RW=R.filter(r=>r[1]>0),RL=R.filter(r=>r[1]<0);
+document.getElementById('asim').innerHTML=[
+ [nf(RW.length/R.length*100,0)+' %','De las operaciones terminan en ganancia'],[pct(RW.reduce((a,r)=>a+r[1],0)/RW.length),'Ganancia promedio por operación ganadora'],[pct(RL.reduce((a,r)=>a+r[1],0)/RL.length),'Pérdida promedio por operación perdedora'],[pct(Math.min(...R.map(r=>r[1]))),'Peor operación en todo el período']
+].map(s=>`<div class="stat"><span class="tag">Backtest</span><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+/* curva hero en % acumulado */
+(function(){
+ const el=document.getElementById('h-svg'),W=Math.round(Math.min(560,Math.max(300,el.clientWidth||560))),H=W<480?200:250,L=10,Rr=10,T=12,B=26,c=S.curva,mx=Math.max(...c.map(x=>x[1])),mn=Math.min(10000,...c.map(x=>x[1]));
+ const x=i=>L+i*(W-L-Rr)/(c.length-1),y=v=>T+(1-(Math.log(v)-Math.log(mn*0.9))/(Math.log(mx*1.05)-Math.log(mn*0.9)))*(H-T-B);
+ let p=c.map((q,i)=>`${x(i).toFixed(1)},${y(q[1]).toFixed(1)}`).join(' ');
+ let s=`<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C9A45C" stop-opacity=".28"/><stop offset="1" stop-color="#C9A45C" stop-opacity="0"/></linearGradient></defs>`;
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(10000)}" y2="${y(10000)}" stroke="rgba(187,203,194,.18)" stroke-dasharray="3 4"/>`;
+ s+=`<polygon points="${x(0)},${H-B} ${p} ${x(c.length-1)},${H-B}" fill="url(#g)"/><polyline points="${p}" fill="none" stroke="#C9A45C" stroke-width="2.2"/>`;
+ s+=`<circle cx="${x(c.length-1)}" cy="${y(c[c.length-1][1])}" r="4" fill="#C9A45C"/>`;
+ c.forEach((q,i)=>{if(q[0].endsWith('-01')||(i===0&&W>=480))s+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}">${q[0].slice(0,4)}</text>`});
+ s+=`<text x="${W-Rr}" y="${y(10000)-6}" text-anchor="end">inicio: 0 %</text>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s;
+})();
+/* barras anuales + total del período (escala propia) */
+(function(){
+ const W=1060,H=320,L=48,PW=200,Rr=12,T=28,B=34,A=S.anos,mx=Math.max(...A.map(a=>a.rn))*1.15;
+ const R0=W-PW-Rr-24, gw=(R0-L)/A.length,y=v=>T+(1-v/mx)*(H-T-B),bw=Math.min(56,gw*0.42);
+ let s='';
+ for(let v=0;v<=mx;v+=0.25){s+=`<line x1="${L}" x2="${R0}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(187,203,194,${v?0.08:0.25})"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${nf(v*100)} %</text>`}
+ A.forEach((a,i)=>{const cx=L+gw*i+gw/2;
+  s+=`<rect x="${cx-bw/2}" y="${y(a.rn)}" width="${bw}" height="${y(0)-y(a.rn)}" fill="#C9A45C"/>`;
+  s+=`<text x="${cx}" y="${y(a.rn)-7}" text-anchor="middle" style="fill:#F5F2EC;font-weight:500">${pct(a.rn,0)}</text>`;
+  s+=`<text x="${cx}" y="${H-10}" text-anchor="middle">${a.y}${a.y==='2026'?' *':a.y==='2022'?' *':''}</text>`;});
+ const X0=W-PW-Rr, mx2=tn*1.18, y2=v=>T+(1-v/mx2)*(H-T-B), bw2=70, c2=X0+PW/2+6;
+ s+=`<rect x="${X0}" y="4" width="${PW+Rr-2}" height="${H-8}" fill="rgba(201,164,92,.06)" stroke="rgba(201,164,92,.35)"/>`;
+ s+=`<line x1="${X0+14}" x2="${X0+PW-4}" y1="${y2(0)}" y2="${y2(0)}" stroke="rgba(187,203,194,.25)"/>`;
+ s+=`<rect x="${c2-bw2/2}" y="${y2(tn)}" width="${bw2}" height="${y2(0)-y2(tn)}" fill="#C9A45C"/>`;
+ s+=`<text x="${c2}" y="${y2(tn)-8}" text-anchor="middle" style="font-size:15px;fill:#F5F2EC;font-weight:600">${pct(tn,0)}</text>`;
+ s+=`<text x="${c2}" y="${H-18}" text-anchor="middle" style="fill:#C9A45C;font-weight:500;letter-spacing:.08em">TOTAL DEL BACKTEST</text>`;
+ s+=`<text x="${c2}" y="${H-6}" text-anchor="middle" style="font-size:10px">ene-2022 a ${MESL[+UF.slice(5,7)-1]}-2026 · otra escala</text>`;
+ document.getElementById('bars').innerHTML=s;
+ const mxr=Math.max(...A.map(a=>a.rn));
+ document.getElementById('ybars').innerHTML=A.map(a=>`<div class="ybar"><span>${a.y}${a.y==='2026'||a.y==='2022'?' *':''}</span><i style="width:${Math.max(3,a.rn/mxr*100)}%"></i><b>${pct(a.rn,0)}</b></div>`).join('')+`<div class="ybar tot"><span>Total</span><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">ene-2022 a ${MESL[+UF.slice(5,7)-1]}-2026</span><b>${pct(tn,0)}</b></div>`;
+})();
+(function(){
+ let m=5000;const d=document.getElementById('q-d'),bs=[...document.querySelectorAll('#q-m button')];
+ function q(){const X=sim(m,d.value),t=X.b/m-1;
+  document.getElementById('q-b').textContent=usd(X.b);window.__qb&&window.__qb(X.b);
+  document.getElementById('q-s').textContent=`${usd(m)} desde ${d.options[d.selectedIndex].text}: ${pct(t,0)} neto`;
+  document.getElementById('q-dd').textContent=`Mayor caída en el camino: −${nf(X.dd*100,1)} %. Sin costos de desempeño: es una demostración, no un servicio.`;}
+ bs.forEach(b=>b.onclick=()=>{m=+b.dataset.v;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));q()});
+ d.onchange=q;q();
+ const st=document.getElementById('stick'),sb=document.getElementById('simula');
+ addEventListener('scroll',()=>{const r=sb.getBoundingClientRect();st.classList.toggle('on',scrollY>500&&(r.bottom<0||r.top>innerHeight))},{passive:true});
+})();
+</script>
+
+<script>
+/* Capa de movimiento · utilidades */
+(function(){
+ var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),NS='http://www.w3.org/2000/svg';
+ function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+ function ease(t){return 1-Math.pow(1-t,3)}
+ function tween(d,f,done,ez){ez=ez||ease;if(RM){f(1);done&&done();return}var t0=performance.now();(function s(n){var t=Math.min(1,Math.max(0,(n-t0)/d));f(ez(t));if(t<1)requestAnimationFrame(s);else done&&done()})(t0)}
+ var NUM=/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/;
+ function parse(s){var m=String(s).match(NUM);if(!m)return null;var tok=m[0];return{tok:tok,i:m.index,v:parseFloat(tok.replace(/\./g,'').replace(',','.')),dec:(tok.split(',')[1]||'').length}}
+ function fmt(v,d){return Number(v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d})}
+ function count(el,from,d){var txt=el.textContent,p=parse(txt);if(!p)return null;var pre=txt.slice(0,p.i),post=txt.slice(p.i+p.tok.length);
+  if(el._tw)el._tw.stop=1;var tk={};el._tw=tk;from=from==null?0:from;
+  tween(d||1500,function(e){if(tk.stop)return;el.textContent=pre+fmt(from+(p.v-from)*e,p.dec)+post;});return p.v}
+ function seen(el,fn,th){if(!el)return;if(RM||!('IntersectionObserver' in window)){fn();return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th==null?.3:th});io.observe(el)}
+ function reveal(list){[].forEach.call(list,function(el){if(!el||RM)return;el.classList.add('dwr');seen(el,function(){el.classList.add('in')},0)})}
+ function svgPt(svg,ev){var p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+ window.DWM={RM:RM,mk:mk,tween:tween,ease:ease,parse:parse,fmt:fmt,count:count,seen:seen,reveal:reveal,svgPt:svgPt};
+})();
+</script>
+
+<script>
+/* Capa de movimiento · Prime */
+(function(){
+ var M=window.DWM;if(!M)return;var RM=M.RM,mk=M.mk;
+
+ /* 1 · cifras que cuentan al entrar en pantalla */
+ function zero(b){var t=b.textContent,q=M.parse(t);if(!q||RM)return;b.textContent=t.slice(0,q.i)+M.fmt(0,q.dec)+t.slice(q.i+q.tok.length);b._t=t}
+ function go(b,d){if(b._t){b.textContent=b._t}M.count(b,0,d)}
+ [].forEach.call(document.querySelectorAll('#stats .stat b,#asim .stat b'),function(b){zero(b);M.seen(b,function(){go(b,1600)},.5)});
+ var hf=document.getElementById('h-fin');zero(hf);setTimeout(function(){go(hf,2600)},450);
+ var qb=document.getElementById('q-b'),qv=null;window.__qb=function(v){if(qv!==null)M.count(qb,qv,700);qv=v};if(qb){var q0=M.parse(qb.textContent);qv=q0?q0.v:null}
+
+ /* 2 · curva del hero: se dibuja, marca el tramo real y se puede recorrer */
+ (function(){
+  var svg=document.getElementById('h-svg');if(!svg)return;var pl=svg.querySelector('polyline'),pg=svg.querySelector('polygon'),end=svg.querySelector('circle');if(!pl)return;
+  var vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,T=12,Bm=26,c=S.curva;
+  var P=pl.getAttribute('points').trim().split(/\s+/).map(function(s){return s.split(',').map(Number)});
+  var defs=svg.querySelector('defs')||mk('defs',{},svg);
+  var gl=mk('radialGradient',{id:'dwGlow'},defs);mk('stop',{offset:'0','stop-color':'#E3C98F','stop-opacity':'.55'},gl);mk('stop',{offset:'1','stop-color':'#E3C98F','stop-opacity':'0'},gl);
+  var cp=mk('clipPath',{id:'dwHc'},defs),cr=mk('rect',{x:0,y:0,width:RM?W:0,height:H},cp);
+  pl.setAttribute('clip-path','url(#dwHc)');if(pg)pg.setAttribute('clip-path','url(#dwHc)');
+  /* tramo real */
+  var ri=-1;for(var i=0;i<c.length;i++){if(c[i][0]>='9999'){ri=i;break}}
+  var gReal=mk('g',{opacity:RM?1:0},svg);
+  if(ri>0){var xr=P[ri][0];
+   mk('rect',{x:xr,y:T-4,width:W-10-xr,height:H-Bm-T+4,fill:'rgba(138,106,46,.08)'},gReal);
+   mk('line',{x1:xr,x2:xr,y1:T-4,y2:H-Bm,stroke:'rgba(138,106,46,.6)','stroke-dasharray':'2 3'},gReal);
+   var tx=mk('text',{x:xr-7,y:T+8,'text-anchor':'end',style:'font-size:9.5px;letter-spacing:.16em;fill:#8A6A2E;font-weight:600'},gReal);tx.textContent='CUENTA REAL DESDE SEP 2026';
+   mk('polyline',{points:P.slice(ri).map(function(p){return p.join(',')}).join(' '),fill:'none',stroke:'#0E3B2E','stroke-width':'2.8','clip-path':'url(#dwHc)'},svg);}
+  /* punto que recorre */
+  var run=mk('g',{opacity:RM?0:1},svg);mk('circle',{r:16,fill:'url(#dwGlow)'},run);mk('circle',{r:3.6,fill:'#8A6A2E'},run);
+  if(end){end.style.opacity=RM?1:0;end.style.transition='opacity .5s'}
+  var ping=end?mk('circle',{cx:end.getAttribute('cx'),cy:end.getAttribute('cy'),r:4,fill:'none',stroke:'#E3C98F','stroke-width':'1.2','vector-effect':'non-scaling-stroke',class:'dw-ping',opacity:0},svg):null;
+  function yAt(x){for(var i=1;i<P.length;i++){if(P[i][0]>=x){var a=P[i-1],b=P[i],t=(x-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*t}}return P[P.length-1][1]}
+  var x0=P[0][0],x1=P[P.length-1][0];
+  function fin(){run.setAttribute('opacity',0);if(end)end.style.opacity=1;if(ping)ping.setAttribute('opacity',1);gReal.style.transition='opacity .9s';gReal.setAttribute('opacity',1);scrub()}
+  setTimeout(function(){M.tween(2600,function(e){var x=x0+(x1-x0)*e;cr.setAttribute('width',x+1);run.setAttribute('transform','translate('+x+','+yAt(x)+')')},fin,function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2})},450);
+  /* recorrido con el dedo o el mouse */
+  function scrub(){
+   svg.classList.add('dw-touch');
+   var g=mk('g',{class:'dw-scrub'},svg),ln=mk('line',{y1:T-4,y2:H-Bm,stroke:'rgba(227,201,143,.6)','stroke-width':'1'},g),dt=mk('circle',{r:4.2,fill:'#F3E2B6',stroke:'#0E3B2E','stroke-width':'1.5'},g);
+   var bx=mk('rect',{height:40,fill:'rgba(11,51,38,.94)',stroke:'rgba(201,164,92,.55)'},g),t1=mk('text',{style:'font-size:9.5px;letter-spacing:.16em;fill:#B0C9BC'},g),t2=mk('text',{style:'font-family:Cormorant Garamond,Georgia,serif;font-style:italic;font-size:19px;fill:#F3E2B6'},g);
+   var hit=mk('rect',{x:0,y:0,width:W,height:H,fill:'transparent',class:'dw-hit'},svg);
+   function mv(ev){var p=M.svgPt(svg,ev),i=Math.round((p.x-x0)/(x1-x0)*(P.length-1));i=Math.max(0,Math.min(P.length-1,i));var q=c[i],X=P[i][0],Y=P[i][1];
+    ln.setAttribute('x1',X);ln.setAttribute('x2',X);dt.setAttribute('cx',X);dt.setAttribute('cy',Y);
+    t1.textContent=(MESL[+q[0].slice(5,7)-1]+' '+q[0].slice(0,4)).toUpperCase()+(q[0]>='9999'?' · REAL':' · BACKTEST');t2.textContent=pct(q[1]/10000-1,0)+' acumulado';
+    var w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength())+20,bxX=X+12+w>W?X-12-w:X+12,by=Math.max(2,Math.min(H-Bm-44,Y-52));
+    bx.setAttribute('x',bxX);bx.setAttribute('y',by);bx.setAttribute('width',w);t1.setAttribute('x',bxX+10);t1.setAttribute('y',by+14);t2.setAttribute('x',bxX+10);t2.setAttribute('y',by+33);g.classList.add('on')}
+   hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',function(){g.classList.remove('on')});
+   var hint=mk('text',{x:14,y:T+8,'text-anchor':'start',style:'font-size:9px;letter-spacing:.16em;fill:rgba(62,90,78,.7)'},svg);hint.textContent=(matchMedia('(hover:none)').matches?'TOCA':'RECORRE')+' LA CURVA';
+   svg.appendChild(hit);}
+ })();
+
+ /* 3 · balanza de Anubis: pocas ganancias grandes pesan más que muchas pérdidas chicas */
+ (function(){
+  var host=document.querySelector('.marfil .sec-head');if(!host||typeof RW==='undefined')return;
+  var wr=RW.length/R.length,aw=RW.reduce(function(a,r){return a+r[1]},0)/RW.length,al=-RL.reduce(function(a,r){return a+r[1]},0)/RL.length;
+  var nW=Math.max(1,Math.round(wr*10)),nL=10-nW;
+  var fig=document.createElement('figure');fig.className='bal';
+  fig.innerHTML='<div class="bal-k"><span>La balanza de Anubis · por cada 10 operaciones</span><button type="button">Volver a pesar ↻</button></div><svg viewBox="0 0 520 330" role="img" aria-label="Balanza: '+nL+' pérdidas promedio de '+pct(-al)+' frente a '+nW+' ganancias promedio de '+pct(aw)+'"></svg><figcaption>En promedio, de cada 10 operaciones '+nW+' terminan en ganancia y '+nL+' en pérdida. La balanza no se inclina por cuántas son, sino por cuánto pesa cada una. <span class="tag" style="margin-left:6px">Backtest</span></figcaption>';
+  host.appendChild(fig);
+  var svg=fig.querySelector('svg'),INK='#0E3B2E',GD='#8A6A2E',PX=260,PY=86,RB=172;
+  var defs=mk('defs',{},svg),lg=mk('linearGradient',{id:'dwSt',x1:0,x2:0,y1:0,y2:1},defs);mk('stop',{offset:0,'stop-color':'#E3C98F'},lg);mk('stop',{offset:1,'stop-color':'#B48C45'},lg);
+  /* columna y base escalonada */
+  mk('line',{x1:PX,x2:PX,y1:PY,y2:276,stroke:INK,'stroke-width':2},svg);
+  [[206,314,276,284],[188,332,284,292],[170,350,292,300]].forEach(function(s){mk('rect',{x:s[0],y:s[2],width:s[1]-s[0],height:s[3]-s[2],fill:'rgba(14,59,46,.06)',stroke:INK,'stroke-width':1},svg)});
+  mk('line',{x1:40,x2:480,y1:300,y2:300,stroke:GD,'stroke-width':.8,opacity:.6},svg);
+  mk('polygon',{points:(PX-9)+','+(PY-12)+' '+(PX+9)+','+(PY-12)+' '+PX+','+(PY-30),fill:'url(#dwSt)',stroke:GD,'stroke-width':.8},svg);
+  /* brazo */
+  var beam=mk('g',{},svg);mk('line',{x1:PX-RB,x2:PX+RB,y1:PY,y2:PY,stroke:INK,'stroke-width':2.2},beam);
+  [-1,1].forEach(function(s){mk('circle',{cx:PX+s*RB,cy:PY,r:3.2,fill:INK},beam)});
+  mk('circle',{cx:PX,cy:PY,r:6,fill:'#F3EFE6',stroke:GD,'stroke-width':1.6},svg);
+  /* platillos */
+  function pan(side,lab,n,val,gold){var g=mk('g',{},svg);
+   mk('line',{x1:0,y1:0,x2:-50,y2:96,stroke:INK,'stroke-width':.9},g);mk('line',{x1:0,y1:0,x2:50,y2:96,stroke:INK,'stroke-width':.9},g);
+   mk('path',{d:'M-62,96 L62,96 Q0,124 -62,96Z',fill:'rgba(14,59,46,.05)',stroke:INK,'stroke-width':1.4},g);
+   var st=mk('g',{},g);
+   var t=mk('text',{x:0,y:146,'text-anchor':'middle',style:'font-size:9.5px;letter-spacing:.2em;font-weight:600;fill:'+(gold?GD:'#3E5A4E')},g);t.textContent=lab+' · '+n;
+   var v=mk('text',{x:0,y:168,'text-anchor':'middle',style:'font-family:Cormorant Garamond,Georgia,serif;font-style:italic;font-size:21px;fill:'+(gold?GD:INK)},g);v.textContent=val+' c/u';
+   return {g:g,st:st,side:side}}
+  var PL=pan(-1,'PÉRDIDAS',nL,pct(-al),0),PW=pan(1,'GANANCIAS',nW,pct(aw),1);
+  /* piedras: área proporcional al tamaño promedio */
+  var sL=19,sW=Math.min(42,sL*Math.sqrt(aw/al));
+  function slots(n,s){var out=[],gap=3,row=0,left=n;while(left>0){var cap=Math.max(1,Math.floor((104-row*s*.7)/(s+gap)));var k=Math.min(cap,left),w=k*s+(k-1)*gap;for(var j=0;j<k;j++)out.push([-w/2+j*(s+gap),95-(row+1)*s-row*gap]);left-=k;row++}return out}
+  var SL=slots(nL,sL),SW=slots(nW,sW);
+  /* secuencia ilustrativa con semilla fija: primero pesan las pérdidas */
+  var seq=[],li=0,wi=0,seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  while(li<nL||wi<nW){var pL=(nL-li)/((nL-li)+(nW-wi)+.0001);if(li<2&&li<nL)seq.push('L'),li++;else if(rnd()<pL&&li<nL)seq.push('L'),li++;else if(wi<nW)seq.push('W'),wi++;else seq.push('L'),li++}
+  var ang=0,vel=0,tgt=0,raf=0,last=0,wsum=0,lsum=0,MAX=10.5,SC=(nW*aw+nL*al)/2.4;
+  function place(){var a=ang*Math.PI/180;beam.setAttribute('transform','rotate('+ang.toFixed(3)+' '+PX+' '+PY+')');
+   [PL,PW].forEach(function(p){var x=PX+p.side*RB*Math.cos(a),y=PY+p.side*RB*Math.sin(a);p.g.setAttribute('transform','translate('+x.toFixed(2)+','+y.toFixed(2)+')')})}
+  function step(n){var dt=Math.min(.04,(n-last)/1000||.016);last=n;vel+=(60*(tgt-ang)-8.5*vel)*dt;ang+=vel*dt;place();if(Math.abs(vel)>.01||Math.abs(tgt-ang)>.01)raf=requestAnimationFrame(step);else{ang=tgt;place();raf=0}}
+  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+  function setT(){tgt=MAX*Math.tanh((wsum-lsum)/SC)}
+  function stone(p,pos,s,gold,anim){var r=mk('rect',{x:pos[0],y:pos[1],width:s,height:s,fill:gold?'url(#dwSt)':'rgba(14,59,46,.16)',stroke:gold?GD:INK,'stroke-width':1},p.st);
+   if(anim){r.style.opacity=0;M.tween(420,function(e){r.setAttribute('transform','translate(0,'+(-90*(1-e)).toFixed(1)+')');r.style.opacity=Math.min(1,e*2)},null,function(t){return t*t})}return r}
+  var timers=[];
+  function play(){timers.forEach(clearTimeout);timers=[];PL.st.innerHTML='';PW.st.innerHTML='';wsum=lsum=0;tgt=0;
+   if(RM){SL.forEach(function(p){stone(PL,p,sL,0)});SW.forEach(function(p){stone(PW,p,sW,1)});wsum=nW*aw;lsum=nL*al;setT();ang=tgt;place();return}
+   var a=0,b=0;seq.forEach(function(k,i){timers.push(setTimeout(function(){if(k==='L'){stone(PL,SL[a++],sL,0,1);timers.push(setTimeout(function(){lsum+=al;setT();kick()},400))}else{stone(PW,SW[b++],sW,1,1);timers.push(setTimeout(function(){wsum+=aw;setT();kick()},400))}},300+i*520))})}
+  place();
+  fig.querySelector('button').onclick=play;
+  M.seen(svg,play,.45);
+ })();
+
+ /* 4 · barras anuales que crecen */
+ (function(){
+  var bars=document.getElementById('bars');if(!bars||RM)return;var box=bars.parentNode;
+  [].forEach.call(bars.querySelectorAll('rect[fill="#C9A45C"]'),function(r,i){r.classList.add('dw-bar');r.style.transitionDelay=(i*110)+'ms'});
+  [].forEach.call(bars.querySelectorAll('text'),function(t){t.classList.add('dw-fade')});
+  var yb=document.getElementById('ybars'),ws=[];if(yb){[].forEach.call(yb.querySelectorAll('.ybar i'),function(i){ws.push(i.style.width);i.style.width='0%'});}
+  M.seen(box,function(){box.classList.add('go');if(yb){yb.classList.add('dwp');requestAnimationFrame(function(){[].forEach.call(yb.querySelectorAll('.ybar i'),function(i,k){i.style.transitionDelay=(k*90)+'ms';i.style.width=ws[k]})})}},.25);
+ })();
+
+ /* 5 · entrada de secciones y reglas */
+ M.reveal(document.querySelectorAll('#simula .wrap>*, #resultados .sec-head, .marfil .two-col>*, #reglas .sec-head, section.section:last-of-type .wrap>*'));
+ var rl=document.querySelector('#reglas .rules');if(rl&&!RM){rl.classList.add('dw-stagger');[].forEach.call(rl.children,function(c,i){c.style.transitionDelay=(i*110)+'ms'});M.seen(rl,function(){rl.classList.add('in')},.15)}
+})();
+</script>
+<script>
+/* Navegación entre páginas solo en vista previa */
+(function(){
+  if(/(^|\.)doberwhite\.com$/i.test(location.hostname)||window.parent===window) return;
+  var PAGES=['index.html','copytrading_PRIME.html','simulador_copytrading.html','ahorro.html','prime_bitcoin.html'];
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var parts=a.getAttribute('href').split('#'),p=parts[0];
+    if(PAGES.indexOf(p)>-1&&p!==location.pathname.split('/').pop()){e.preventDefault();parent.postMessage({dwNav:p,hash:parts[1]||''},'*');}},true);
+})();
+</script>
+</body></html>

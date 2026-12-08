@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" type="image/png" href="img/chacal-sello.png">
+
 <!--
   ============================================================================
-  DOBERWHITE TRADING · HOME (index.html) — v6 (oct-2026)
+  DOBERWHITE CAPITAL · HOME (index.html) — v6 (oct-2026)
   Versión informativa: sin Bootcamp/Mentorías, copy trading fuera del home,
   apertura de cuenta Pepperstone en su sección con comisión IB declarada.
   ----------------------------------------------------------------------------
@@ -14,8 +16,8 @@
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DOBERWHITE TRADING — Análisis y estrategia sistemática · Santiago de Chile</title>
-<meta name="description" content="Doberwhite Trading: análisis de mercado y Prime, una estrategia sistemática sobre el Nasdaq 100 con reglas de riesgo definidas. Contenido informativo y educativo.">
+<title>DOBERWHITE CAPITAL — Análisis y estrategia sistemática · Santiago de Chile</title>
+<meta name="description" content="Doberwhite Capital: análisis de mercado y Prime, una estrategia sistemática sobre el Nasdaq 100 con reglas de riesgo definidas. Contenido informativo y educativo.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,14 +25,14 @@
 
 <style>
   :root{
-    --black:#05070B; --deep:#0B0D12; --card:#0F1116;
-    --border:rgba(180,192,210,0.14);
-    --silver:#8FA4BB; --silver-lt:#B8CCD8; --silver-dm:rgba(143,164,187,0.45);
-    --white:#EDF0F4; --muted:rgba(237,240,244,0.42);
-    --gold:#C6A664; --gold-d:#A9854A; --green:#28C68A; --red:#D95858;
+    --black:#113B2B; --deep:#143E2F; --card:#164031;
+    --border:rgba(187,203,194,0.14);
+    --silver:#98B2A3; --silver-lt:#C0D0C7; --silver-dm:rgba(176,201,188,.78);
+    --white:#F5F2EC; --muted:rgba(245,242,236,0.42);
+    --gold:#C9A45C; --gold-d:#A8833F; --green:#5FD39A; --red:#D95858;
     --pp-blue:#2E80E0;
     --dbw-bg:var(--black); --dbw-bg-2:var(--deep); --dbw-bg-3:var(--card);
-    --dbw-line:var(--border); --dbw-line-soft:rgba(180,192,210,0.07);
+    --dbw-line:var(--border); --dbw-line-soft:rgba(187,203,194,0.07);
     --dbw-text:var(--white); --dbw-muted:var(--silver); --dbw-faint:var(--silver-dm);
     --dbw-accent:var(--silver-lt); --dbw-act:var(--gold); --dbw-act-d:var(--gold-d);
     --dbw-up:var(--green); --dbw-down:var(--red);
@@ -72,7 +74,7 @@
   .pp-mark.on-btn{ color:#16508F; }
 
   /* ── TICKER ── */
-  .ticker{ border-bottom:1px solid var(--dbw-line); background:rgba(0,0,0,.35); overflow:hidden; white-space:nowrap; font-size:12px; color:var(--dbw-muted); }
+  .ticker{ border-bottom:1px solid var(--dbw-line); background:rgba(13,54,39,.35); overflow:hidden; white-space:nowrap; font-size:12px; color:var(--dbw-muted); }
   .ticker-track{ display:inline-flex; gap:34px; padding:9px 0; animation:scroll 42s linear infinite; }
   .ticker:hover .ticker-track{ animation-play-state:paused; }
   .ticker span b{ color:var(--dbw-text); font-weight:500; }
@@ -80,27 +82,27 @@
   @keyframes scroll{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
   /* ── NAV ── */
-  header.nav{ position:sticky; top:0; z-index:50; background:rgba(5,7,11,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--dbw-line-soft); }
+  header.nav{ position:sticky; top:0; z-index:50; background:rgba(17,59,43,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--dbw-line-soft); }
   .nav-in{ display:flex; align-items:center; justify-content:space-between; padding-block:16px; }
   .brand{ font-family:var(--font-brand); font-size:18px; letter-spacing:.30em; font-weight:500; text-transform:uppercase; }
   nav.links{ display:flex; gap:26px; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dbw-muted); }
   nav.links a:hover{ color:var(--dbw-text); }
   .nav-actions{ display:flex; align-items:center; gap:12px; }
   .mobile-menu{ display:none; position:relative; }
-  .mobile-menu summary{ list-style:none; width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--dbw-line); color:var(--dbw-text); background:rgba(15,17,22,.72); cursor:pointer; font-size:18px; line-height:1; transition:.25s ease; }
+  .mobile-menu summary{ list-style:none; width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--dbw-line); color:var(--dbw-text); background:rgba(22,64,49,.72); cursor:pointer; font-size:18px; line-height:1; transition:.25s ease; }
   .mobile-menu summary::-webkit-details-marker{ display:none; }
   .mobile-menu summary:hover,
-  .mobile-menu[open] summary{ border-color:var(--dbw-act); color:var(--dbw-act); background:rgba(198,166,100,.08); }
-  .mobile-menu-panel{ position:absolute; right:0; top:calc(100% + 10px); min-width:260px; background:rgba(5,7,11,.96); border:1px solid var(--dbw-line); box-shadow:0 22px 70px rgba(0,0,0,.52); backdrop-filter:blur(14px); padding:8px; z-index:70; }
+  .mobile-menu[open] summary{ border-color:var(--dbw-act); color:var(--dbw-act); background:rgba(201,164,92,.08); }
+  .mobile-menu-panel{ position:absolute; right:0; top:calc(100% + 10px); min-width:260px; background:rgba(17,59,43,.96); border:1px solid var(--dbw-line); box-shadow:0 22px 70px rgba(13,54,39,.52); backdrop-filter:blur(14px); padding:8px; z-index:70; }
   .mobile-menu-panel a{ display:block; padding:13px 14px; border-bottom:1px solid var(--dbw-line-soft); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dbw-muted); }
   .mobile-menu-panel a:last-child{ border-bottom:none; }
-  .mobile-menu-panel a:hover{ color:var(--dbw-text); background:rgba(255,255,255,.035); }
+  .mobile-menu-panel a:hover{ color:var(--dbw-text); background:rgba(243,239,232,.035); }
 
   /* ── BOTONES ── */
   .btn{ display:inline-flex; align-items:center; gap:7px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; padding:11px 22px; border:1px solid var(--dbw-act); color:var(--dbw-act); transition:.25s ease; font-weight:500; cursor:pointer; background:none; font-family:var(--font-body); }
   .btn:hover{ background:var(--dbw-act); color:var(--dbw-bg); }
   .btn-solid{ background:var(--dbw-act); border-color:var(--dbw-act); color:#1A1408; }
-  .btn-solid:hover{ background:var(--dbw-act-d); border-color:var(--dbw-act-d); color:#0E0B05; }
+  .btn-solid:hover{ background:var(--dbw-act-d); border-color:var(--dbw-act-d); color:#113B2C; }
   .btn-ghost{ border-color:var(--dbw-line); color:var(--dbw-text); }
   .btn-ghost:hover{ border-color:var(--dbw-text); }
 
@@ -109,19 +111,19 @@
     position:relative; min-height:calc(88svh - 86px);
     padding-block:clamp(42px,6vw,78px); overflow:hidden; isolation:isolate;
     background:
-      radial-gradient(circle at 76% 38%, rgba(198,166,100,.14), transparent 27%),
-      radial-gradient(circle at 82% 78%, rgba(184,204,216,.08), transparent 28%),
-      linear-gradient(135deg,#05070B 0%,#080B10 54%,#05070B 100%);
+      radial-gradient(circle at 76% 38%, rgba(201,164,92,.14), transparent 27%),
+      radial-gradient(circle at 82% 78%, rgba(192,208,199,.08), transparent 28%),
+      linear-gradient(135deg,#113B2B 0%,#133D2D 54%,#113B2B 100%);
   }
   .hero::before{
     content:""; position:absolute; inset:0; z-index:-2; opacity:.22;
-    background-image:linear-gradient(rgba(184,204,216,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(184,204,216,.08) 1px,transparent 1px);
+    background-image:linear-gradient(rgba(192,208,199,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(192,208,199,.08) 1px,transparent 1px);
     background-size:74px 74px;
-    mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,#0D3627 28%,#0D3627 100%);
   }
   .hero::after{
     content:""; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(90deg,rgba(5,7,11,.96) 0%,rgba(5,7,11,.88) 41%,rgba(5,7,11,.24) 100%);
+    background:linear-gradient(90deg,rgba(17,59,43,.96) 0%,rgba(17,59,43,.88) 41%,rgba(17,59,43,.24) 100%);
     pointer-events:none;
   }
   .hero-in{ display:grid; grid-template-columns:minmax(0,.98fr) minmax(380px,.82fr); gap:clamp(26px,4vw,58px); align-items:start; }
@@ -140,31 +142,31 @@
 
   /* hero visual */
   .hero-visual{ position:relative; z-index:1; min-height:500px; display:flex; align-items:center; justify-content:center; }
-  .hero-orb{ position:absolute; width:min(52vw,640px); aspect-ratio:1; border-radius:50%; border:1px solid rgba(198,166,100,.16); opacity:.72; animation:orbPulse 7s ease-in-out infinite; }
-  .hero-orb::before,.hero-orb::after{ content:""; position:absolute; inset:11%; border-radius:50%; border:1px solid rgba(184,204,216,.11); }
-  .hero-orb::after{ inset:24%; border-color:rgba(198,166,100,.13); }
-  .desk-card{ position:relative; width:min(520px,100%); border:1px solid rgba(198,166,100,.28); background:linear-gradient(180deg,rgba(15,17,22,.88),rgba(7,9,13,.78)); box-shadow:0 32px 90px rgba(0,0,0,.52); backdrop-filter:blur(16px); overflow:hidden; }
-  .desk-card::before{ content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,.055) 36%,transparent 46%); transform:translateX(-90%); animation:scanner 6.5s ease-in-out infinite; pointer-events:none; }
+  .hero-orb{ position:absolute; width:min(52vw,640px); aspect-ratio:1; border-radius:50%; border:1px solid rgba(201,164,92,.16); opacity:.72; animation:orbPulse 7s ease-in-out infinite; }
+  .hero-orb::before,.hero-orb::after{ content:""; position:absolute; inset:11%; border-radius:50%; border:1px solid rgba(192,208,199,.11); }
+  .hero-orb::after{ inset:24%; border-color:rgba(201,164,92,.13); }
+  .desk-card{ position:relative; width:min(520px,100%); border:1px solid rgba(201,164,92,.28); background:linear-gradient(180deg,rgba(22,64,49,.88),rgba(18,60,44,.78)); box-shadow:0 32px 90px rgba(13,54,39,.52); backdrop-filter:blur(16px); overflow:hidden; }
+  .desk-card::before{ content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 0%,rgba(243,239,232,.055) 36%,transparent 46%); transform:translateX(-90%); animation:scanner 6.5s ease-in-out infinite; pointer-events:none; }
   .desk-top{ display:flex; justify-content:space-between; align-items:center; gap:18px; padding:16px 18px; border-bottom:1px solid var(--dbw-line-soft); }
   .desk-kicker{ font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--dbw-accent); }
   .desk-status{ display:inline-flex; align-items:center; gap:7px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--dbw-muted); }
   .desk-status i{ width:7px; height:7px; border-radius:50%; background:var(--dbw-up); box-shadow:0 0 16px var(--dbw-up); }
-  .chart-stage{ position:relative; height:312px; margin:18px; border:1px solid var(--dbw-line-soft); background:linear-gradient(180deg,rgba(5,7,11,.2),rgba(5,7,11,.62)); overflow:hidden; }
-  .chart-stage::before{ content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(184,204,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(184,204,216,.06) 1px,transparent 1px); background-size:44px 44px; opacity:.72; }
+  .chart-stage{ position:relative; height:312px; margin:18px; border:1px solid var(--dbw-line-soft); background:linear-gradient(180deg,rgba(17,59,43,.2),rgba(17,59,43,.62)); overflow:hidden; }
+  .chart-stage::before{ content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(192,208,199,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(192,208,199,.06) 1px,transparent 1px); background-size:44px 44px; opacity:.72; }
   .chart-stage svg{ position:absolute; inset:0; width:100%; height:100%; }
-  .chart-line{ fill:none; stroke:var(--dbw-accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:720; stroke-dashoffset:720; animation:drawLine 4.7s ease-in-out infinite alternate; filter:drop-shadow(0 0 8px rgba(184,204,216,.22)); }
+  .chart-line{ fill:none; stroke:var(--dbw-accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:720; stroke-dashoffset:720; animation:drawLine 4.7s ease-in-out infinite alternate; filter:drop-shadow(0 0 8px rgba(192,208,199,.22)); }
   .chart-area{ fill:url(#goldFade); opacity:.58; }
-  .candle{ position:absolute; bottom:42px; width:8px; border-radius:3px; background:rgba(184,204,216,.66); box-shadow:0 0 12px rgba(184,204,216,.16); animation:candleLift 4.5s ease-in-out infinite; }
-  .candle::before{ content:""; position:absolute; left:3px; top:-15px; width:2px; height:calc(100% + 28px); background:rgba(184,204,216,.34); }
-  .candle.up{ background:rgba(40,198,138,.76); box-shadow:0 0 16px rgba(40,198,138,.22); }
-  .candle.gold{ background:rgba(198,166,100,.78); box-shadow:0 0 18px rgba(198,166,100,.26); }
+  .candle{ position:absolute; bottom:42px; width:8px; border-radius:3px; background:rgba(192,208,199,.66); box-shadow:0 0 12px rgba(192,208,199,.16); animation:candleLift 4.5s ease-in-out infinite; }
+  .candle::before{ content:""; position:absolute; left:3px; top:-15px; width:2px; height:calc(100% + 28px); background:rgba(192,208,199,.34); }
+  .candle.up{ background:rgba(95,211,154,.76); box-shadow:0 0 16px rgba(95,211,154,.22); }
+  .candle.gold{ background:rgba(201,164,92,.78); box-shadow:0 0 18px rgba(201,164,92,.26); }
   .c1{left:9%;height:52px;animation-delay:.1s}.c2{left:17%;height:86px;animation-delay:.5s}.c3{left:25%;height:64px;animation-delay:.9s}.c4{left:33%;height:112px;animation-delay:1.2s}.c5{left:41%;height:78px;animation-delay:1.6s}.c6{left:49%;height:134px;animation-delay:2s}.c7{left:57%;height:96px;animation-delay:2.4s}.c8{left:65%;height:154px;animation-delay:2.8s}.c9{left:73%;height:118px;animation-delay:3.2s}.c10{left:81%;height:176px;animation-delay:3.6s}
-  .price-tag{ position:absolute; right:16px; top:76px; padding:8px 10px; background:rgba(198,166,100,.16); border:1px solid rgba(198,166,100,.36); color:var(--dbw-text); font-size:11px; letter-spacing:.11em; text-transform:uppercase; }
+  .price-tag{ position:absolute; right:16px; top:76px; padding:8px 10px; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.36); color:var(--dbw-text); font-size:11px; letter-spacing:.11em; text-transform:uppercase; }
   .risk-strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--dbw-line-soft); border-top:1px solid var(--dbw-line-soft); }
-  .risk-strip div{ background:rgba(5,7,11,.64); padding:14px 16px; }
+  .risk-strip div{ background:rgba(17,59,43,.64); padding:14px 16px; }
   .risk-strip b{ display:block; font-family:var(--font-display); font-style:italic; font-size:22px; line-height:1; color:var(--dbw-text); font-weight:500; }
   .risk-strip span{ display:block; margin-top:6px; color:var(--dbw-faint); font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
-  .floating-card{ position:absolute; border:1px solid rgba(180,192,210,.18); background:rgba(5,7,11,.76); backdrop-filter:blur(14px); box-shadow:0 18px 58px rgba(0,0,0,.36); padding:14px 16px; min-width:190px; }
+  .floating-card{ position:absolute; border:1px solid rgba(187,203,194,.18); background:rgba(17,59,43,.76); backdrop-filter:blur(14px); box-shadow:0 18px 58px rgba(13,54,39,.36); padding:14px 16px; min-width:190px; }
   .floating-card b{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dbw-text); }
   .floating-card span{ color:var(--dbw-muted); font-size:12px; }
   .float-a{ left:-52px; top:104px; animation:floatDesk 5.8s ease-in-out infinite; }
@@ -348,12 +350,12 @@
   .lead-modal-backdrop{ position:fixed; inset:0; z-index:0; background:rgba(2,4,8,.88); backdrop-filter:blur(10px); }
   .lead-dialog{
     position:relative; z-index:1; width:min(100%,470px); max-height:calc(var(--modal-vh) - 32px); overflow:auto;
-    margin:auto; background:linear-gradient(180deg,#0F1116,#05070B);
-    border:1px solid rgba(198,166,100,.42); box-shadow:0 30px 100px rgba(0,0,0,.72);
+    margin:auto; background:linear-gradient(180deg,#164031,#113B2B);
+    border:1px solid rgba(201,164,92,.42); box-shadow:0 30px 100px rgba(13,54,39,.72);
     padding:clamp(24px,5vw,38px); -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
   }
   .lead-dialog::before{ content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,transparent,var(--dbw-act),transparent); }
-  .lead-close{ position:absolute; top:12px; right:12px; width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--dbw-line); background:rgba(255,255,255,.025); color:var(--dbw-muted); font:400 24px/1 var(--font-body); cursor:pointer; }
+  .lead-close{ position:absolute; top:12px; right:12px; width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--dbw-line); background:rgba(243,239,232,.025); color:var(--dbw-muted); font:400 24px/1 var(--font-body); cursor:pointer; }
   .lead-close:hover{ color:var(--dbw-text); border-color:var(--dbw-act); }
   .lead-dialog .eyebrow{ margin-bottom:12px; }
   .lead-dialog h3{ margin:0 38px 10px 0; font-family:var(--font-display); font-size:clamp(28px,6.4vw,39px); line-height:.98; font-weight:500; text-transform:uppercase; }
@@ -362,22 +364,122 @@
   .lead-fields{ display:grid; gap:12px; }
   .lead-field{ display:grid; gap:7px; scroll-margin-block:84px 140px; }
   .lead-field label{ color:var(--dbw-accent); font-size:10px; letter-spacing:.16em; text-transform:uppercase; font-weight:500; }
-  .lead-field input{ width:100%; min-height:50px; border:1px solid var(--dbw-line); background:rgba(5,7,11,.76); color:var(--dbw-text); padding:12px 14px; border-radius:0; outline:none; font:400 15px/1.2 var(--font-body); transition:border-color .2s ease,background .2s ease; }
-  .lead-field input::placeholder{ color:rgba(237,240,244,.42); }
-  .lead-field input:focus{ border-color:var(--dbw-act); background:rgba(198,166,100,.035); }
+  .lead-field input{ width:100%; min-height:50px; border:1px solid var(--dbw-line); background:rgba(17,59,43,.76); color:var(--dbw-text); padding:12px 14px; border-radius:0; outline:none; font:400 15px/1.2 var(--font-body); transition:border-color .2s ease,background .2s ease; }
+  .lead-field input::placeholder{ color:rgba(245,242,236,.42); }
+  .lead-field input:focus{ border-color:var(--dbw-act); background:rgba(201,164,92,.035); }
   .lead-submit{ width:100%; justify-content:center; min-height:52px; margin-top:6px; }
   .lead-submit[disabled]{ opacity:.65; cursor:wait; }
   .lead-consent{ margin:12px 0 0; color:var(--dbw-faint); font-size:10.5px; line-height:1.5; }
   .lead-status{ display:none; margin-top:12px; padding:10px 12px; border:1px solid var(--dbw-line); color:var(--dbw-muted); font-size:12px; line-height:1.4; }
   .lead-status.show{ display:block; }
-  .lead-status.ok{ border-color:rgba(40,198,138,.38); color:#9ce4c7; background:rgba(40,198,138,.06); }
-  .lead-status.error{ border-color:rgba(217,88,88,.42); color:#ffb5b5; background:rgba(217,88,88,.07); }
+  .lead-status.ok{ border-color:rgba(95,211,154,.38); color:#9CE4C7; background:rgba(95,211,154,.06); }
+  .lead-status.error{ border-color:rgba(217,88,88,.42); color:#FFB5B5; background:rgba(217,88,88,.07); }
   .lead-modal iframe{ display:none; }
   @media(max-width:520px){
     .lead-modal{ justify-content:stretch; align-items:flex-start; padding:max(8px,calc(env(safe-area-inset-top)+8px)) max(8px,calc(env(safe-area-inset-right)+8px)) max(8px,calc(env(safe-area-inset-bottom)+8px)) max(8px,calc(env(safe-area-inset-left)+8px)); }
     .lead-dialog{ width:100%; max-width:none; max-height:calc(var(--modal-vh) - 16px); margin:0; padding:24px 18px calc(22px + env(safe-area-inset-bottom)); }
     .lead-dialog h3{ font-size:clamp(27px,8vw,34px); }
   }
+.dw-seal{height:30px;width:auto;display:inline-block;vertical-align:middle;margin-right:12px;flex:none}
+
+/* ===== CAPA DE MARCA · DOBERWHITE CAPITAL (chacal) ===== */
+.ticker{background:#0B3326}
+.hero h1{text-transform:none;font-weight:400;font-size:clamp(48px,6.4vw,90px);line-height:.95;letter-spacing:-.015em;max-width:none}
+.hero h1 .em{display:block;font-size:.84em;line-height:1;color:#E3C98F;letter-spacing:-.015em;margin-top:.06em;white-space:nowrap}
+.em{color:#E3C98F}
+.eyebrow{color:#C9A45C;font-weight:600}
+h2.title{text-transform:none;font-weight:400;letter-spacing:-.01em}
+.btn-solid{color:#0E3B2E}.btn-solid:hover{color:#0E3B2E}
+.desk-card{border-color:rgba(201,164,92,.45)}
+.trust{background:#0B3326;border-top:1px solid rgba(201,164,92,.35)}
+.trust-stats b{color:#E3C98F}
+.pillar .glyph{font-family:var(--font-display);font-size:40px;line-height:1;color:var(--dbw-act)}
+.g{display:block;width:8px;height:8px;background:var(--dbw-act);transform:rotate(45deg);font-size:0;margin:4px 0 16px}
+.principle h4 .g{display:inline-block;margin:0 12px 2px 2px}
+/* secciones marfil */
+#porque,#broker{--dbw-bg:#F3EFE6;--dbw-bg-2:#EFE8DA;--dbw-bg-3:#FAF6EC;--dbw-text:#0E3B2E;--dbw-muted:#3E5A4E;--dbw-faint:#5E6B5E;--dbw-accent:#8A6A2E;--dbw-act:#B08A45;--dbw-line-soft:rgba(14,59,46,.12);--dbw-line:rgba(14,59,46,.22);background:#F3EFE6;color:#0E3B2E;border-top:0}
+#porque .em,#broker .em{color:#8A6A2E}
+#porque .eyebrow,#broker .eyebrow{color:#8A6A2E}
+#broker .btn-solid{background:#0E3B2E;border-color:#0E3B2E;color:#F3EFE6}#broker .btn-solid:hover{background:#164534}
+#broker .pp-mark.on-btn{color:#9CC4F5}
+/* Prime en papiro */
+#prime{--dbw-text:#0E3B2E;--dbw-muted:#2F4A3E;--dbw-faint:#5E6B5E;--dbw-accent:#8A6A2E;color:#0E3B2E;border-top:0;background:#F1E8D2;background-image:radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.8),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(201,164,92,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(120,95,50,.035) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(120,95,50,.03) 0 3px,transparent 3px 9px)}
+#prime .em,#prime .eyebrow{color:#8A6A2E}
+#prime .ct-copy h3{text-transform:none;font-weight:400}
+.ct-art{display:flex;align-items:center;justify-content:center}.ct-art img{width:100%;max-width:440px;height:auto}
+.ct-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}.ct-tags span{border:1px solid #B9A57E;padding:6px 12px;font-size:12.5px;color:#0E3B2E}
+footer{background:#0B3326}
+@media(max-width:480px){.brand{gap:8px!important}.brand img:last-child{height:13px!important}.brand img:first-child{height:42px!important}.nav-actions{gap:8px}.nav-actions > .btn{display:none}}
+@media(max-width:760px){.hero h1{font-size:clamp(46px,13vw,64px)}.ct-art img{max-width:300px}.brand img:last-child{height:17px!important}.brand img:first-child{height:46px!important}}
+
+/* ===== PIRÁMIDE DE CAPITAL ===== */
+.pk{margin:0;width:min(600px,100%);position:relative;z-index:1}
+.pk svg{width:100%;height:auto;display:block;overflow:visible}
+.pk figcaption{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--dbw-muted);text-align:center}
+.pk-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#E3C98F;border:1px solid rgba(201,164,92,.45);padding:3px 8px}
+.hero-visual .floating-card{animation:none}
+.hero-visual{flex-direction:column}.pk-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(600px,100%);margin-top:16px}.pk-cards .floating-card{position:static;inset:auto;backdrop-filter:none}.hero-visual .floating-card{background:rgba(14,59,46,.94)}
+.pk .edge{fill:none;stroke:#C9A45C;stroke-width:1.6;stroke-linejoin:round}
+.pk .course{stroke:#C9A45C;stroke-width:1;opacity:0;animation:pkFade .7s ease forwards}
+.pk .course.l{opacity:0;stroke-opacity:.35}
+.pk .cdl{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:pkRise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.pk .cdl.live rect{transform-box:fill-box;transform-origin:50% 100%;animation:pkTick 2.6s ease-in-out 5.2s infinite}
+.pk .eq{fill:none;stroke:#F3EFE6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pk .cap{fill:#C9A45C;opacity:.12;animation:pkCap 1.4s ease 4.6s forwards}
+.pk .glow{fill:url(#pkSun);opacity:0;animation:pkFade 1.6s ease 4.8s forwards,pkBreath 6s ease-in-out 6.4s infinite}
+.pk .orbit{fill:none;stroke:#C9A45C;stroke-opacity:.45;stroke-width:1;stroke-dasharray:2 7;transform-box:fill-box;transform-origin:center;animation:pkSpin 60s linear infinite}
+.pk .orbit2{fill:none;stroke:#C9A45C;stroke-opacity:.16;stroke-width:1}
+.pk .lbl{font:500 10px Inter,sans-serif;letter-spacing:.16em;fill:#B9CDBF}
+.pk .lblg{font:italic 500 17px "Cormorant Garamond",serif;fill:#E3C98F}
+@keyframes pkFade{to{opacity:1}}
+@keyframes pkRise{from{opacity:0;transform:translateY(26px) scaleY(.4)}to{opacity:1;transform:none}}
+@keyframes pkTick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
+@keyframes pkCap{to{opacity:1}}
+@keyframes pkBreath{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes pkSpin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.pk-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pk *{animation:none!important;opacity:1!important}}
+
+#porque,#servicios{--dbw-bg:#F3EFE6;--dbw-bg-2:#EFE8DA;--dbw-bg-3:#FAF6EC;--dbw-text:#0E3B2E;--dbw-muted:#3E5A4E;--dbw-faint:#5E6B5E;--dbw-accent:#8A6A2E;--dbw-act:#B08A45;--dbw-line-soft:rgba(14,59,46,.12);--dbw-line:rgba(14,59,46,.22);background:#F3EFE6;color:#0E3B2E;border-top:0}
+#servicios .em,#servicios .eyebrow{color:#8A6A2E}
+#servicios .btn-solid{background:#0E3B2E;border-color:#0E3B2E;color:#F3EFE6}#servicios .btn-solid:hover{background:#164534}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.pillar.svc{display:flex;flex-direction:column;background:#FAF6EC;border:1px solid rgba(14,59,46,.12)}
+.pillar.svc p{flex:1}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 22px}
+.svc-tags span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8A6A2E;border:1px solid rgba(138,106,46,.35);padding:5px 9px}
+.svc .btn{align-self:flex-start}
+.svc-legal{margin:26px 0 0;font-size:12.5px;line-height:1.6;color:#5E6B5E;max-width:92ch}
+.tv-card{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding:32px;background:#0E3B2E;color:#F3EFE6;border:1px solid rgba(201,164,92,.45)}
+.tv-card .eyebrow{color:#C9A45C!important}.tv-card .em{color:#E3C98F!important}
+.tv-card h3{font-family:var(--font-display);font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:0 0 12px}
+.tv-card p{margin:0;color:#C9D6CF;font-size:15px}.tv-card strong{color:#E3C98F;font-weight:600}
+#servicios .tv-card .btn-solid{background:#C9A45C;border-color:#C9A45C;color:#0E3B2E}#servicios .tv-card .btn-solid:hover{background:#E3C98F}
+.tv-note{margin-top:12px!important;font-size:12px!important;line-height:1.55;color:#9FB4A9!important}
+@media (max-width:860px){.svc-grid{grid-template-columns:1fr}.tv-card{grid-template-columns:1fr;padding:24px}}
+
+.btc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(201,164,92,.25);border:1px solid rgba(201,164,92,.3);margin-top:36px}
+.btc-stats>div{background:var(--dbw-bg-2,#0F3829);padding:26px 22px;display:flex;flex-direction:column;gap:8px}
+.btc-stats .tag{align-self:flex-start;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9A45C;border:1px solid rgba(201,164,92,.45);padding:4px 8px}
+.btc-stats b{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1;color:#F3EFE6}
+.btc-stats span:last-child{font-size:13px;color:var(--dbw-muted);line-height:1.45}
+@media (max-width:860px){.btc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ns-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ns-p{color:var(--dbw-muted);font-size:16px;line-height:1.7;max-width:56ch;margin-top:18px}
+.ns-card{background:#F3EFE6;color:#0E3B2E;border:1px solid rgba(201,164,92,.5);padding:32px;box-shadow:0 30px 80px rgba(5,20,15,.35)}
+.ns-k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8A6A2E;font-weight:600;margin:0 0 10px}
+.ns-card h3{font-family:var(--font-display);font-weight:500;font-size:30px;line-height:1.1;margin:0;color:#0E3B2E}
+.ns-role{margin:6px 0 22px;font-size:13px;letter-spacing:.08em;color:#3E5A4E}
+.ns-time{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid rgba(138,106,46,.45);display:grid;gap:18px}
+.ns-time li{position:relative;display:grid;gap:4px}
+.ns-time li::before{content:"";position:absolute;left:-23px;top:6px;width:9px;height:9px;background:#C9A45C;transform:rotate(45deg)}
+.ns-time b{font-size:14px;color:#0E3B2E}.ns-time span{font-size:13.5px;line-height:1.55;color:#3E5A4E}
+.ns-links{display:grid;gap:10px;margin-top:26px}
+.ns-links a{display:grid;gap:2px;padding:12px 14px;border:1px solid rgba(14,59,46,.18);color:#0E3B2E;text-decoration:none;font-size:13px;transition:border-color .2s,background .2s}
+.ns-links a:hover{border-color:#8A6A2E;background:#FAF6EC}
+.ns-links a span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#8A6A2E;font-weight:600}
+@media (max-width:860px){.ns-grid{grid-template-columns:1fr}.ns-card{padding:24px}}
 </style>
 </head>
 <body>
@@ -400,11 +502,13 @@
 
 <!-- ── NAV ── -->
 <header class="nav"><div class="wrap nav-in">
-  <a class="brand" href="index.html">DOBERWHITE TRADING</a>
+  <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px"><img src="img/chacal-sello.png" alt="" style="height:54px;width:auto"><img src="img/wordmark-dorado.png" alt="Doberwhite Capital" style="height:21px;width:auto"></a>
   <nav class="links" aria-label="Navegación principal">
     <a href="#porque">Enfoque</a>
-    <a href="#prime">Prime</a>
-    <a href="#broker">Pepperstone</a>
+    <a href="#prime">Prime Index</a>
+    <a href="#bitcoin">Prime Bitcoin</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
   </nav>
   <div class="nav-actions">
     <a class="btn btn-solid contact-lead-open" href="#te-contactamos">Conversemos</a>
@@ -413,10 +517,13 @@
       <div class="mobile-menu-panel">
         <a href="index.html">Inicio</a>
         <a href="#porque">Enfoque</a>
-        <a href="#prime">Prime</a>
-        <a href="simulador.html">Simulación Prime</a>
+        <a href="#prime">Prime Index</a>
+    <a href="#bitcoin">Prime Bitcoin</a>
+        <a href="simulador_copytrading.html">Simulación Prime</a>
         <a href="ahorro.html">Modo ahorro</a>
-        <a href="#broker">Pepperstone</a>
+        <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+        <a class="contact-lead-open" href="#te-contactamos" style="color:#C9A45C">Conversemos</a>
       </div>
     </details>
   </div>
@@ -431,53 +538,26 @@
       <p class="sub reveal">Análisis de mercado y una estrategia sistemática, Prime, que opera con reglas fijas y riesgo definido. Información clara, con backtest y resultados reales siempre por separado.</p>
 
       <div class="cta-row reveal">
-        <a class="btn btn-solid" href="copytrading_PRIME.html">Conoce Prime</a>
+        <a class="btn btn-solid" href="copytrading_PRIME.html">Conoce Prime Index</a>
         <a class="btn btn-ghost" href="#porque">Nuestro enfoque</a>
       </div>
       <p class="micro reveal">No prometemos resultados ni administramos fondos. Contenido informativo y educativo; no constituye recomendación ni asesoría de inversión.</p>
     </div>
 
-    <div class="hero-visual reveal" aria-label="Mesa profesional de trading">
-      <div class="hero-orb" aria-hidden="true"></div>
-      <div class="desk-card">
-        <div class="desk-top">
-          <div>
-            <div class="desk-kicker">DOBERWHITE LIVE DESK</div>
-            <div class="desk-status"><i></i> sesión de mercado</div>
-          </div>
-        </div>
-        <div class="chart-stage">
-          <svg viewBox="0 0 520 312" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="goldFade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="rgba(198,166,100,.25)"/>
-                <stop offset="1" stop-color="rgba(198,166,100,0)"/>
-              </linearGradient>
-            </defs>
-            <path class="chart-area" d="M0,238 C48,214 72,226 110,186 C154,140 194,176 236,132 C282,84 322,128 365,86 C408,45 456,68 520,28 L520,312 L0,312 Z"/>
-            <path class="chart-line" d="M0,238 C48,214 72,226 110,186 C154,140 194,176 236,132 C282,84 322,128 365,86 C408,45 456,68 520,28"/>
-          </svg>
-          <div class="candle up c1"></div><div class="candle c2"></div><div class="candle gold c3"></div>
-          <div class="candle up c4"></div><div class="candle c5"></div><div class="candle gold c6"></div>
-          <div class="candle up c7"></div><div class="candle gold c8"></div><div class="candle c9"></div>
-          <div class="candle up c10"></div>
-          <div class="price-tag">Ilustrativo</div>
-        </div>
-        <div class="risk-strip">
-          <div><b>Stop</b><span>en cada operación</span></div>
-          <div><b>15:45</b><span>cierre diario NY</span></div>
-          <div><b>Reglas</b><span>sin discreción</span></div>
-        </div>
-      </div>
-      <div class="floating-card float-a"><b>Transparencia</b><span>Backtest y real, siempre por separado.</span></div>
-      <div class="floating-card float-b"><b>Risk protocol</b><span>Entrada · stop · escenario · invalidación.</span></div>
+    <div class="hero-visual reveal" aria-label="La pirámide de capital: cada operación, una piedra">
+      <figure class="pk">
+        <svg id="pk" viewBox="0 0 600 540" role="img" aria-label="Pirámide dorada construida con velas de un gráfico, ilustrativo"></svg>
+        <figcaption><span class="pk-tag">Ilustrativo</span> La pirámide de capital: cada operación es una piedra, y cada piedra lleva su stop.</figcaption>
+      </figure>
+      <div class="pk-cards"><div class="floating-card float-a"><b>Transparencia</b><span>Backtest y real, siempre por separado.</span></div>
+      <div class="floating-card float-b"><b>Risk protocol</b><span>Entrada · stop · escenario · invalidación.</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- ── TRUST BAR ── -->
 <section class="trust"><div class="wrap trust-in">
-  <div class="trust-badge">Estrategia Prime · NAS100 · ejecución automática</div>
+  <div class="trust-badge">Prime Index · NAS100 · ejecución automática</div>
   <div class="trust-stats">
     <div><b>2020–2026</b><span>backtest publicado</span></div>
     <div><b>Stop</b><span>en cada operación</span></div>
@@ -490,96 +570,105 @@
 <!-- ── POR QUÉ DOBERWHITE ── -->
 <section class="section" id="porque"><div class="wrap">
   <p class="eyebrow reveal">Nuestro enfoque</p>
-  <h2 class="title reveal">Cómo trabaja<br><span class="em">Doberwhite Trading</span></h2>
+  <h2 class="title reveal">Cómo trabaja<br><span class="em">Doberwhite Capital</span></h2>
   <p class="lead reveal">Disciplina de datos, riesgo definido y análisis con criterio institucional. Mostramos cómo operamos, con lo bueno y lo malo.</p>
   <div class="grid4">
-    <div class="pillar reveal"><div class="glyph">◈</div><h3>Transparencia</h3><p>Backtest y resultados reales siempre separados y con fechas, incluidas las caídas y los meses negativos.</p></div>
-    <div class="pillar reveal"><div class="glyph">▲</div><h3>Riesgo primero</h3><p>El stop antes que el objetivo. Cada operación tiene su riesgo definido antes de entrar, sin martingala ni promedios.</p></div>
-    <div class="pillar reveal"><div class="glyph">◎</div><h3>Datos, no narrativa</h3><p>Reglas fijas ejecutadas por un sistema. Cada cifra que publicamos indica si es backtest o resultado real.</p></div>
-    <div class="pillar reveal"><div class="glyph">⚡</div><h3>Boutique LATAM</h3><p>Santiago como hub, contexto regional real (IPSA, CLP) y mercados globales. Sobriedad, no hype.</p></div>
+    <div class="pillar reveal"><div class="glyph">I</div><h3>Transparencia</h3><p>Backtest y resultados reales siempre separados y con fechas, incluidas las caídas y los meses negativos.</p></div>
+    <div class="pillar reveal"><div class="glyph">II</div><h3>Riesgo primero</h3><p>El stop antes que el objetivo. Cada operación tiene su riesgo definido antes de entrar, sin martingala ni promedios.</p></div>
+    <div class="pillar reveal"><div class="glyph">III</div><h3>Datos, no narrativa</h3><p>Reglas fijas ejecutadas por un sistema. Cada cifra que publicamos indica si es backtest o resultado real.</p></div>
+    <div class="pillar reveal"><div class="glyph">IV</div><h3>Boutique LATAM</h3><p>Santiago como hub, contexto regional real (IPSA, CLP) y mercados globales. Sobriedad, no hype.</p></div>
   </div>
 </div></section>
 
 <!-- ── PRIME ── -->
 <section class="section" id="prime"><div class="wrap">
   <p class="eyebrow reveal">Estrategia</p>
-  <h2 class="title reveal">Prime:<br><span class="em">reglas, no corazonadas.</span></h2>
+  <h2 class="title reveal">Prime Index:<br><span class="em">reglas, no corazonadas.</span></h2>
   <div class="ct-hero">
     <div class="ct-copy">
-      <h3 class="reveal">Una estrategia sistemática<br>sobre el Nasdaq 100.</h3>
-      <p class="reveal">Prime opera el Nasdaq 100 de forma automática, con <strong>stop loss en cada operación</strong> y cierre diario a las 15:45 de Nueva York. Busca pocas operaciones con pérdidas acotadas y deja correr las que van a favor.</p>
+      <h3 class="reveal">Nuestra estrategia sistemática<br>sobre el Nasdaq 100.</h3>
+      <p class="reveal">Prime Index opera el Nasdaq 100 de forma automática, con <strong>stop loss en cada operación</strong> y cierre diario a las 15:45 de Nueva York. Busca pocas operaciones con pérdidas acotadas y deja correr las que van a favor.</p>
       <p class="reveal">En su página publicamos las reglas del sistema y los resultados del backtest 2020–2026, año por año, incluidas las caídas. Los resultados reales comenzaron en octubre de 2026 y se informan por separado.</p>
       <p class="reveal" style="font-size:12.5px;color:var(--dbw-faint)">Resultados simulados con datos históricos (backtest). No son resultados reales de clientes. Rentabilidades pasadas no garantizan resultados futuros. Los CFD son productos complejos con alto riesgo de pérdida.</p>
+      <div class="ct-tags"><span>NAS100 · único activo</span><span>Intraday · temporalidad</span><span>Stop · en cada operación</span><span>Cierre NY · cierre diario</span></div>
       <div class="cta-row reveal">
-        <a class="btn btn-solid" href="copytrading_PRIME.html">Ver reglas y resultados de Prime</a>
+        <a class="btn btn-solid" href="copytrading_PRIME.html">Ver reglas y resultados de Prime Index</a>
       </div>
     </div>
-    <div class="ct-stats reveal">
-      <div class="ct-stat"><b>NAS100</b><span>único activo</span></div>
-      <div class="ct-stat"><b>Intraday</b><span>temporalidad</span></div>
-      <div class="ct-stat"><b>Stop</b><span>en cada operación</span></div>
-      <div class="ct-stat"><b>Cierre NY</b><span>cierre diario</span></div>
+    <div class="ct-art reveal"><img src="img/sol-piramides.png" alt="Sol sobre las pirámides de Giza"></div>
+  </div>
+</div></section>
+
+<!-- ── PRIME BITCOIN ── -->
+<section class="section" id="bitcoin"><div class="wrap">
+  <p class="eyebrow reveal">Investigación</p>
+  <h2 class="title reveal">Prime Bitcoin:<br><span class="em">el mismo método, otro mercado.</span></h2>
+  <p class="lead reveal">Una estrategia sistemática sobre Bitcoin, desarrollada con el mismo proceso que Prime Index: reglas fijas, stop en cada operación y riesgo base de 2 % por operación, ajustado según el ciclo. No es un servicio ni se puede copiar; la publicamos con todas sus métricas para mostrar cómo investigamos.</p>
+  <div class="btc-stats">
+    <div class="reveal"><span class="tag">Backtest</span><b>+806 %</b><span>Resultado acumulado, ene 2022 – dic 2026</span></div>
+    <div class="reveal"><span class="tag">Backtest</span><b>+56 %</b><span>Rentabilidad anual promedio (compuesta)</span></div>
+    <div class="reveal"><span class="tag">Backtest</span><b>−16 %</b><span>Mayor caída desde un máximo</span></div>
+    <div class="reveal"><span class="tag">Backtest</span><b>3,6×</b><span>Ganancia promedio frente a pérdida promedio, con 38 % de acierto</span></div>
+  </div>
+  <p class="reveal" style="font-size:12.5px;color:var(--dbw-faint);margin-top:18px">Resultados simulados con datos históricos (backtest), 158 operaciones, comisión de 0,05 % por lado, sin swap. No son resultados reales. Rentabilidades pasadas no garantizan resultados futuros. Los CFD sobre criptomonedas son muy volátiles y de alto riesgo.</p>
+  <div class="cta-row reveal"><a class="btn btn-solid" href="prime_bitcoin.html">Ver métricas y simulación de Prime Bitcoin</a></div>
+</div></section>
+
+<!-- ── SERVICIOS ── -->
+<section class="section" id="servicios"><div class="wrap">
+  <p class="eyebrow reveal">Servicios</p>
+  <h2 class="title reveal">Formación y análisis,<br><span class="em">con método.</span></h2>
+  <p class="lead reveal">Compartimos el mismo método que aplicamos en nuestra operativa. Son servicios de formación y de análisis: no gestionamos dinero de terceros, no operamos por ti y no te decimos qué comprar o vender.</p>
+  <div class="svc-grid">
+    <div class="pillar svc reveal"><div class="glyph">I</div><h3>Mentoría</h3>
+      <p>Sesiones uno a uno de formación en trading sistemático: cómo construir reglas, definir el riesgo antes de entrar y llevar un registro que se pueda medir. Aprendes un método; las decisiones siguen siendo tuyas.</p>
+      <div class="svc-tags"><span>Formación</span><span>1:1</span><span>Online</span></div>
+      <a class="btn btn-solid contact-lead-open svc-cta" data-servicio="Mentoría" href="#te-contactamos">Conversemos</a></div>
+    <div class="pillar svc reveal"><div class="glyph">II</div><h3>Revisión de estrategias</h3>
+      <p>Evaluamos tu estrategia con criterios cuantitativos: prueba ciega (calibrar en un período y validar en otro), métricas completas como Sharpe, Sortino, Calmar y caída máxima, estacionalidad y robustez. Recibes un informe técnico sobre cómo se comporta el sistema, no una recomendación de inversión.</p>
+      <div class="svc-tags"><span>Backtest</span><span>Métricas</span><span>Informe técnico</span></div>
+      <a class="btn btn-solid contact-lead-open svc-cta" data-servicio="Revisión de estrategias" href="#te-contactamos">Conversemos</a></div>
+    <div class="pillar svc reveal"><div class="glyph">III</div><h3>Informes y análisis</h3>
+      <p>Análisis general de mercado sobre índices, oro y divisas, con lectura del contexto macro. Es contenido general y educativo, el mismo para todos los lectores: no considera tu situación financiera ni tu perfil de riesgo.</p>
+      <div class="svc-tags"><span>Mercados globales</span><span>Macro</span></div>
+      <a class="btn btn-solid contact-lead-open svc-cta" data-servicio="Informes y análisis" href="#te-contactamos">Conversemos</a></div>
+  </div>
+  <p class="svc-legal reveal">Doberwhite Capital no presta servicios de asesoría de inversión en los términos de la Ley N° 21.521 (Ley Fintec) y no está inscrita en el Registro de Prestadores de Servicios Financieros de la Comisión para el Mercado Financiero (CMF). Nuestros servicios son de formación y de análisis general: no constituyen recomendaciones personalizadas para comprar, vender o mantener instrumentos financieros.</p>
+
+  <div class="tv-card reveal">
+    <div class="tv-copy">
+      <p class="eyebrow" style="margin:0 0 10px">Herramienta que usamos</p>
+      <h3>Nuestros gráficos y análisis se hacen en <span class="em">TradingView</span>.</h3>
+      <p>Si eres usuario nuevo y te registras con nuestro enlace, recibes un cupón de <strong>USD 15 de descuento</strong> para un plan pagado.</p>
+    </div>
+    <div class="tv-act">
+      <a class="btn btn-solid" href="https://es.tradingview.com/pricing/?share_your_love=intelligentBee17492" target="_blank" rel="sponsored noopener">Crear cuenta en TradingView</a>
+      <p class="tv-note">Enlace de referido: si te suscribes a un plan pagado, Doberwhite Capital recibe un beneficio de TradingView. Aplican los términos del programa de TradingView.</p>
     </div>
   </div>
 </div></section>
 
-<!-- ── BROKER: PEPPERSTONE ── -->
-<section class="section" id="broker"><div class="wrap">
-  <p class="eyebrow reveal">El broker que elegimos</p>
-  <!-- LOGO-PEPPERSTONE (grande, color, sobre fondo oscuro) -->
-  <span class="pp-logo-hero reveal">pepperstone</span>
-  <h2 class="title reveal">El broker con el que <span class="em">operamos</span></h2>
-  <p class="lead reveal">Operamos en Pepperstone por su regulación de primer nivel, su modelo ECN y su tecnología de ejecución institucional. Si decides abrir una cuenta, lo haces directamente con Pepperstone, bajo sus términos.</p>
-
-  <!-- PANEL DE REGULACIÓN -->
-  <div class="reg-panel reveal">
-    <div class="reg-item">
-      <span class="flag">🇬🇧</span>
-      <h4>FCA · Reino Unido</h4>
-      <p>Financial Conduct Authority. Uno de los reguladores más exigentes del mundo. <strong>Fondos segregados, protección de saldo negativo y reporte periódico obligatorio.</strong></p>
-    </div>
-    <div class="reg-item">
-      <span class="flag">🇦🇺</span>
-      <h4>ASIC · Australia</h4>
-      <p>Australian Securities and Investments Commission. <strong>Jurisdicción de origen de Pepperstone</strong>, con estándares de capital mínimo y auditoría independiente.</p>
-    </div>
-    <div class="reg-item">
-      <span class="flag">🌍</span>
-      <h4>CySEC · DFSA · SCB</h4>
-      <p>Cobertura regulatoria en Europa (CySEC), Medio Oriente (DFSA Dubai) y Caribe (SCB). <strong>La entidad aplica según tu jurisdicción</strong> al momento de abrir la cuenta.</p>
-    </div>
+<!-- ── QUIÉNES SOMOS ── -->
+<section class="section" id="nosotros"><div class="wrap ns-grid">
+  <div class="ns-copy">
+    <p class="eyebrow reveal">Quiénes somos</p>
+    <h2 class="title reveal">Una firma pequeña,<br><span class="em">con método.</span></h2>
+    <p class="lead reveal">Doberwhite Capital nace en Santiago de Chile con una idea simple: tratar los mercados con reglas, datos y disciplina, no con intuición. Investigamos, probamos y medimos cada estrategia antes de operarla, y mostramos los resultados tal como son, buenos y malos.</p>
+    <p class="reveal ns-p">El nombre viene del doberman: un guardián elegante, protector y firme. Así entendemos el trabajo con el capital: primero cuidarlo y después hacerlo crecer.</p>
   </div>
-  <p class="pp-note reveal" style="margin-top:14px">Reguladores de Pepperstone. Doberwhite Trading no está registrada ante la Comisión para el Mercado Financiero (CMF) ni es una entidad regulada.</p>
-
-  <!-- HIGHLIGHTS ECN + cTrader -->
-  <div class="pp-highlight">
-    <div class="pph reveal">
-      <div class="g">◈</div>
-      <h3>Modelo ECN. El broker no opera contra ti.</h3>
-      <p>Las órdenes van a proveedores de liquidez institucional vía <strong>modelo ECN No Dealing Desk</strong>: Pepperstone no toma la contraparte de las operaciones de sus clientes.</p>
+  <aside class="ns-card reveal" aria-label="Fundador">
+    <p class="ns-k">Fundador</p>
+    <h3>Ariel Salazar</h3>
+    <p class="ns-role">Trader cuantitativo · Analista de mercados</p>
+    <ol class="ns-time">
+      <li><b>Investigación de mercados</b><span>Comenzó como investigador de mercados en un broker internacional.</span></li>
+      <li><b>Años probando estilos</b><span>Probó durante años distintos estilos hasta quedarse con un enfoque puramente técnico: operar solo cuando se da el setup, con reglas y riesgo definidos.</span></li>
+      <li><b>Doberwhite Capital</b><span>Hoy desarrolla estrategias sistemáticas como Prime Index y Prime Bitcoin, y comparte su lectura de mercado en su canal de análisis.</span></li>
+    </ol>
+    <div class="ns-links">
+      <a href="[ENLACE_YOUTUBE]" target="_blank" rel="noopener"><span>YouTube</span>Análisis del IPSA y acciones chilenas</a>
     </div>
-    <div class="pph reveal">
-      <div class="g">◎</div>
-      <h3>cTrader: la plataforma donde operamos.</h3>
-      <p>Nuestra operativa corre sobre <strong>cTrader</strong>: ejecución de primer nivel, backtesting integrado y API completa para automatización.</p>
-    </div>
-  </div>
-
-  <!-- VENTAJAS MENORES -->
-  <div class="adv">
-    <div class="advc reveal"><div class="g">◈</div><h3>Fondos segregados</h3><p>Tu dinero está separado de los fondos operativos de Pepperstone. No puede usarse para cubrir deudas corporativas.</p></div>
-    <div class="advc reveal"><div class="g">⚡</div><h3>Spreads RAW</h3><p>Cuentas con spreads desde 0.0 pips y comisión fija. Sin widening artificial ni re-quotes.</p></div>
-    <div class="advc reveal"><div class="g">▲</div><h3>Mercados globales</h3><p>XAUUSD, NAS100, forex, índices, commodities y cripto CFD. Los mismos instrumentos que opera Doberwhite.</p></div>
-    <div class="advc reveal"><div class="g">◎</div><h3>Protección saldo negativo</h3><p>No puedes perder más de lo depositado. Límite duro en jurisdicciones FCA/ASIC/CySEC.</p></div>
-  </div>
-
-  <div class="pp-cta reveal">
-    <!-- LOGO-PEPPERSTONE (versión oscura para botón dorado) -->
-    <a class="btn btn-solid pepperstone-lead-open" href="#abrir-cuenta" data-pepperstone-url="https://trk.pepperstonepartners.com/aff_c?offer_id=367&aff_id=38141">
-      Abrir cuenta en <span class="pp-mark on-btn">pepperstone</span>
-    </a>
-  </div>
-  <p class="pp-note reveal"><strong style="color:var(--dbw-text);font-weight:500">Doberwhite Trading es Introducing Broker (IB) de Pepperstone y recibe una comisión de Pepperstone por las cuentas abiertas a través de este enlace.</strong> La entidad regulatoria, condiciones, instrumentos y apalancamiento disponibles dependen de la jurisdicción bajo la que se abra cada cuenta. El trading con productos apalancados implica riesgo de pérdida de capital.</p>
+  </aside>
 </div></section>
 
 <!-- ── PRINCIPIOS ── -->
@@ -588,15 +677,15 @@
   <p class="quote reveal">El mercado premia la convicción informada, no la actividad impulsiva.</p>
   <div class="principles">
     <div class="principle reveal">
-      <h4><span class="g">◈</span>Información, no recomendaciones</h4>
+      <h4><span class="g"></span>Información, no recomendaciones</h4>
       <p>Nuestro análisis y la información de Prime son contenido informativo y educativo. No son recomendaciones personalizadas ni garantía de resultado.</p>
     </div>
     <div class="principle reveal">
-      <h4><span class="g">◈</span>Tú decides</h4>
+      <h4><span class="g"></span>Tú decides</h4>
       <p>No gestionamos fondos de terceros. Cada persona toma sus propias decisiones y gestiona su propio riesgo.</p>
     </div>
     <div class="principle reveal">
-      <h4><span class="g">◈</span>Riesgo definido primero</h4>
+      <h4><span class="g"></span>Riesgo definido primero</h4>
       <p>El trading con productos apalancados puede ocasionar la pérdida total del capital. Lo decimos claro, siempre, antes de cualquier otra cosa.</p>
     </div>
   </div>
@@ -606,19 +695,21 @@
 <footer><div class="wrap">
   <div class="foot-top">
     <div>
-      <div class="foot-brand">DOBERWHITE TRADING</div>
-      <p class="foot-meta">Análisis y estrategia sistemática · Santiago de Chile · LATAM<br>
-      Introducing Broker (IB) de Pepperstone</p>
+      <div class="foot-brand" style="display:flex;align-items:center;gap:12px"><img src="img/chacal-sello.png" alt="" style="height:36px;width:auto"><img src="img/wordmark-dorado.png" alt="Doberwhite Capital" style="height:24px;width:auto"></div>
+      <p class="foot-meta">Formación, análisis y estrategia sistemática<br>
+      Santiago de Chile · LATAM</p>
     </div>
     <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:22px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dbw-muted);">
-      <a href="copytrading_PRIME.html">Prime</a>
-      <a href="#broker">Pepperstone</a>
+      <a href="copytrading_PRIME.html">Prime Index</a>
+      <a href="prime_bitcoin.html">Prime Bitcoin</a>
+      <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
       <a href="#legal">Advertencias de riesgo</a>
     </nav>
   </div>
   <p class="disclaimer" id="legal">
-    <strong>Contenido informativo y educativo. No constituye recomendación ni asesoría de inversión.</strong> La información de este sitio no es una invitación a operar ni una oferta de servicios de inversión. Doberwhite Trading no gestiona fondos de terceros y no está registrada ante la Comisión para el Mercado Financiero (CMF) ni es una entidad regulada. Doberwhite Trading es Introducing Broker (IB) de Pepperstone y recibe una comisión por las cuentas referidas; la apertura y operación de cuentas se realiza directamente con Pepperstone bajo sus propios términos y regulación, y la entidad, condiciones, instrumentos y apalancamiento dependen de la jurisdicción de cada cliente. El trading con CFD, forex, índices y commodities apalancados implica un alto riesgo y puede ocasionar la pérdida total del capital invertido. Los análisis se ofrecen exclusivamente con fines educativos y no garantizan resultado alguno. Los resultados de backtest son simulados y no son resultados reales de clientes; rentabilidades pasadas, reales o simuladas, no garantizan resultados futuros. Cada persona es responsable de sus propias decisiones y de su gestión de riesgo.<br><br>
-    © 2026 Doberwhite Trading. Todos los derechos reservados. Pepperstone es marca de sus respectivos titulares; su mención se usa conforme a la relación de partner autorizado.
+    <strong>Contenido informativo y educativo. No constituye recomendación ni asesoría de inversión.</strong> La información de este sitio no es una invitación a operar ni una oferta de servicios de inversión. Doberwhite Capital no gestiona fondos de terceros y no está registrada ante la Comisión para el Mercado Financiero (CMF) ni es una entidad regulada. Doberwhite Capital no presta servicios de asesoría de inversión en los términos de la Ley N° 21.521 (Ley Fintec) ni está inscrita en el Registro de Prestadores de Servicios Financieros de la CMF; sus servicios de mentoría, revisión de estrategias e informes son de formación y análisis general, y no consideran la situación financiera ni el perfil de riesgo de cada persona. El enlace a TradingView es un enlace de referido: Doberwhite Capital recibe un beneficio de TradingView por las suscripciones pagadas realizadas a través de él. El trading con CFD, forex, índices y commodities apalancados implica un alto riesgo y puede ocasionar la pérdida total del capital invertido. Los análisis se ofrecen exclusivamente con fines educativos y no garantizan resultado alguno. Los resultados de backtest son simulados y no son resultados reales de clientes; rentabilidades pasadas, reales o simuladas, no garantizan resultados futuros. Cada persona es responsable de sus propias decisiones y de su gestión de riesgo.<br><br>
+    © 2026 Doberwhite Capital. Todos los derechos reservados. TradingView es marca de sus respectivos titulares.
   </p>
 </div></footer>
 
@@ -628,13 +719,17 @@
   <section class="lead-dialog" role="dialog" aria-modal="true" aria-labelledby="ppLeadTitle">
     <button class="lead-close" type="button" aria-label="Cerrar formulario" data-lead-close>×</button>
     <p class="eyebrow" id="ppLeadEyebrow">Apertura de cuenta</p>
-    <h3 id="ppLeadTitle">Antes de continuar a <span class="em">Pepperstone</span></h3>
-    <p class="lead-intro" id="ppLeadIntro">Déjanos tus datos para acompañarte durante la apertura. Al continuar serás dirigido al sitio de Pepperstone.</p>
-    <form id="ppLeadForm" method="GET" action="https://script.google.com/macros/s/AKfycbxXBPa60sMClk3zQuPs9WLHR_naVmx2h-VDSHCj4fabb-hzwfuLnGvyTOBeR-kpBmDEyg/exec" target="pp_lead_iframe" accept-charset="UTF-8" novalidate>
+    <h3 id="ppLeadTitle">Déjanos tus <span class="em">datos</span></h3>
+    <p class="lead-intro" id="ppLeadIntro">Te contactaremos a la brevedad.</p>
+    <form id="ppLeadForm" method="POST" action="https://formsubmit.co/Ariel.salazar@doberwhite.com" target="pp_lead_iframe" accept-charset="UTF-8" novalidate>
+      <input type="hidden" name="_subject" value="Nuevo contacto desde doberwhite.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <input type="hidden" name="landing" value="home_doberwhite_v6">
       <input type="hidden" name="source" value="web_home">
-      <input type="hidden" name="producto" id="ppProducto" value="Apertura de cuenta Pepperstone">
-      <input type="hidden" name="estado" id="ppEstado" value="Lead registrado - pendiente de apertura">
+      <input type="hidden" name="producto" id="ppProducto" value="Te contactamos - lead">
+      <input type="hidden" name="estado" id="ppEstado" value="Nuevo contacto">
       <input type="hidden" name="page_url" id="ppPageUrl">
       <input type="hidden" name="created_at" id="ppCreatedAt">
       <input type="hidden" name="utm_source" id="ppUtmSource">
@@ -659,10 +754,10 @@
           <input id="ppEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com" required maxlength="140">
         </div>
         <button class="btn btn-solid lead-submit" id="ppSubmit" type="submit">
-          Continuar a <span class="pp-mark on-btn">pepperstone</span>
+          Enviar
         </button>
       </div>
-      <p class="lead-consent">Al continuar, autorizas a Doberwhite Trading a contactarte. Doberwhite Trading es IB de Pepperstone y recibe una comisión por las cuentas referidas.</p>
+      <p class="lead-consent">Al continuar, autorizas a Doberwhite Capital a contactarte. </p>
       <div class="lead-status" id="ppLeadStatus" role="status" aria-live="polite"></div>
     </form>
     <iframe name="pp_lead_iframe" id="ppLeadIframe" title="Registro de lead" style="display:none"></iframe>
@@ -820,8 +915,8 @@
       setTracking();
       submitted = true; done = false;
       submit.disabled = true;
-      submit.textContent = 'Guardando datos…';
-      showStatus('Registrando tus datos antes de continuar…', 'ok');
+      submit.textContent = 'Enviando…';
+      showStatus('Enviando tus datos…', 'ok');
       fallbackTimer = setTimeout(finalize, 3500);
     });
 
@@ -829,5 +924,69 @@
     setTracking();
   })();
 </script>
+<script>
+{
+  const svg=document.getElementById('pk');
+  if(svg){
+    const NS='http://www.w3.org/2000/svg', A=[300,62], L=[40,470], Rb=[560,470];
+    const faceY=x=>L[1]-(x-L[0])*(L[1]-A[1])/(A[0]-L[0]);
+    const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+    const defs=el('defs',{}); const g=el('radialGradient',{id:'pkSun'},defs);
+    el('stop',{offset:'0','stop-color':'#F2DDA4','stop-opacity':'.55'},g); el('stop',{offset:'1','stop-color':'#C9A45C','stop-opacity':'0'},g);
+    el('circle',{cx:A[0],cy:A[1],r:120,class:'glow'});
+    el('circle',{cx:A[0],cy:A[1],r:78,class:'orbit2'});
+    el('circle',{cx:A[0],cy:A[1],r:54,class:'orbit'});
+    // hiladas de piedra
+    const N=14;
+    for(let i=1;i<N;i++){const y=A[1]+(L[1]-A[1])*i/N, xr=A[0]+(y-A[1])*(Rb[0]-A[0])/(L[1]-A[1]), xl=A[0]-(y-A[1])*(A[0]-L[0])/(L[1]-A[1]);
+      el('line',{x1:A[0],y1:y,x2:xr,y2:y,class:'course',style:'animation-delay:'+(0.15+(N-i)*0.09).toFixed(2)+'s'});
+      el('line',{x1:xl,y1:y,x2:A[0],y2:y,class:'course l',style:'animation-delay:'+(0.15+(N-i)*0.09).toFixed(2)+'s;stroke-opacity:.12'});}
+    // velas en la cara izquierda
+    const K=13, closes=[]; let seed=7; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+    for(let i=0;i<K;i++){const x=78+i*16.5, top=faceY(x)+16, bot=L[1]-14, t=i/(K-1);
+      const c=bot-(bot-top)*(0.18+0.78*t)+(rnd()-.5)*38; closes.push([x,Math.max(top,c+(i%3==2?26:0))]);}
+    closes.forEach(([x,c],i)=>{const o=i?closes[i-1][1]:c+18, up=c<o, hi=Math.min(o,c)-6-rnd()*10, lo=Math.max(o,c)+6+rnd()*10;
+      const gg=el('g',{class:'cdl'+(i>=K-2?' live':''),style:'animation-delay:'+(0.6+i*0.17).toFixed(2)+'s'});
+      el('line',{x1:x,y1:Math.max(hi,faceY(x)+4),x2:x,y2:Math.min(lo,L[1]-2),stroke:up?'#E3C98F':'#8FAE9E','stroke-width':1.2},gg);
+      el('rect',{x:x-4.5,y:Math.min(o,c),width:9,height:Math.max(3,Math.abs(o-c)),fill:up?'#C9A45C':'#5E8270',rx:1},gg);});
+    // aristas
+    el('path',{d:`M${L[0]} ${L[1]} L${A[0]} ${A[1]} L${Rb[0]} ${Rb[1]} Z M${A[0]} ${A[1]} L${A[0]} ${L[1]}`,class:'edge'});
+    // línea de capital hasta la cima
+    const pts=closes.map(p=>p.join(' ')).concat([`${A[0]} ${A[1]+30}`]);
+    const eq=el('path',{d:'M'+pts.join(' L'),class:'eq'}); const len=eq.getTotalLength();
+    eq.style.strokeDasharray=len; eq.style.strokeDashoffset=len;
+    eq.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:2600,delay:1700,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+    // piramidión
+    el('path',{d:`M${A[0]} ${A[1]} L${A[0]-21} ${A[1]+30} L${A[0]+21} ${A[1]+30} Z`,class:'cap'});
+    el('line',{x1:10,y1:L[1],x2:590,y2:L[1],stroke:'#C9A45C','stroke-opacity':.55,'stroke-width':1});
+    const t1=el('text',{x:44,y:L[1]+30,class:'lbl'}); t1.textContent='NAS100 · REGLAS FIJAS';
+    const t2=el('text',{x:556,y:L[1]+30,class:'lbl','text-anchor':'end'}); t2.textContent='STOP EN CADA PIEDRA';
+    const t3=el('text',{x:A[0]+70,y:A[1]+10,class:'lblg'}); t3.textContent='capital';
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){eq.getAnimations().forEach(a=>a.finish())}
+  }
+}
+</script>
+<script>
+/* Navegación entre páginas solo en vista previa (en doberwhite.com los enlaces funcionan normal) */
+(function(){
+  if(/(^|\.)doberwhite\.com$/i.test(location.hostname)) return;
+  var PAGES=['copytrading_PRIME.html','simulador_copytrading.html','ahorro.html','prime_bitcoin.html'];
+  var ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;z-index:300;background:#0E3B2E;display:none';
+  var fr=document.createElement('iframe'); fr.title='Página';
+  fr.style.cssText='width:100%;height:100%;border:0;display:block';
+  ov.appendChild(fr); document.body.appendChild(ov);
+  function abrir(p,h){fr.src=p+(h?'#'+h:'');ov.style.display='block';document.documentElement.style.overflow='hidden';try{history.replaceState(null,'','#'+p.replace('.html',''))}catch(e){}}
+  function cerrar(h){ov.style.display='none';fr.src='about:blank';document.documentElement.style.overflow='';try{history.replaceState(null,'',h?'#'+h:location.pathname)}catch(e){}
+    if(h){var t=document.getElementById(h);if(t)t.scrollIntoView({behavior:'smooth'})}else scrollTo({top:0})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var parts=a.getAttribute('href').split('#'),p=parts[0];
+    if(PAGES.indexOf(p)>-1){e.preventDefault();abrir(p,parts[1]);}},true);
+  addEventListener('message',function(e){var d=e.data||{};if(!d.dwNav)return;
+    if(d.dwNav==='index.html')cerrar(d.hash);else if(PAGES.indexOf(d.dwNav)>-1)abrir(d.dwNav,d.hash);});
+  var h=location.hash.slice(1);if(h&&PAGES.indexOf(h+'.html')>-1)abrir(h+'.html');
+})();
+</script>
+<script>document.querySelectorAll('.svc-cta').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById('ppProducto');setTimeout(()=>{if(f)f.value='Servicio: '+b.dataset.servicio},0)}));</script>
 </body>
 </html>
