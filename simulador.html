@@ -186,6 +186,9 @@ a.tab{text-decoration:none}
   <section class="panel" aria-label="Parámetros de la simulación">
     <div class="ph"><h2>TU INVERSIÓN</h2></div>
     <form class="body" id="fm" onsubmit="return false">
+      <div class="fld"><span class="lb" id="mdL">MODO</span><div class="seg" id="md" role="group" aria-labelledby="mdL"><button type="button" data-v="0">CUENTA PROPIA</button><button type="button" data-v="33">COPIADOR 33 %</button></div>
+        <span class="hint" id="mdH"></span>
+        <div class="cmp" id="feeW" hidden></div></div>
       <div class="fld"><label for="cap">CAPITAL INICIAL (USD)</label><input id="cap" type="number" inputmode="numeric" min="100" step="100" value="10000">
         <div class="cmp" id="ltW" style="margin-top:8px"></div></div>
       <div class="fld"><span class="lb" id="iniL">INICIO DE LA INVERSIÓN</span><div class="two"><select id="iniM" aria-labelledby="iniL" aria-label="Mes de inicio"></select><select id="iniY" aria-labelledby="iniL" aria-label="Año de inicio"></select></div></div>
@@ -301,20 +304,20 @@ function loteDe(cap,ini){
   return LOTE_CACHE[k]=out}
 function simular(c){
   /* fee siempre mensual sobre ganancias nuevas (máximo anterior); aportes al inicio y retiros de ganancia al cierre de cada período, contados desde el mes de inicio */
-  const LT=loteDe(c.cap,c.ini), S=SER.filter(x=>x.k>=c.ini).map(x=>x.t==='sim'&&LT.activo?Object.assign({},x,{r:LT.R[x.k]!=null?LT.R[x.k]:0}):x); let n=c.cap,hwm=c.cap,apT=0,rtT=0,idx=1,pk=1,dd=0,ini=n;const rows=[];
+  const LT=loteDe(c.cap,c.ini), S=SER.filter(x=>x.k>=c.ini).map(x=>x.t==='sim'&&LT.activo?Object.assign({},x,{r:LT.R[x.k]!=null?LT.R[x.k]:0}):x); let n=c.cap,hwm=c.cap,apT=0,rtT=0,feeT=0,idx=1,pk=1,dd=0,ini=n;const rows=[];
   S.forEach((x,i)=>{let ap=0,w=0,fee=0;
     if(i>0&&c.ap>0&&i%c.apf===0){ap=c.ap;n+=ap;hwm+=ap;apT+=ap}
     if(i%c.rtf===0)ini=n;                          /* saldo al inicio del período de retiro */
     const n0=n; n*=1+x.r/100;
-    if(x.t!=='curso'&&n>hwm){fee=(n-hwm)*c.f/100;n-=fee}
+    if(x.t!=='curso'&&n>hwm){fee=(n-hwm)*c.f/100;n-=fee;feeT+=fee}
     if(x.t!=='curso')hwm=Math.max(hwm,n);
     const rn=n0>0?(n/n0-1)*100:0; idx*=1+rn/100; if(fee)pk=idx; pk=Math.max(pk,idx); dd=Math.min(dd,(idx/pk-1)*100);
     if(c.rt>0&&x.t!=='curso'&&(i+1)%c.rtf===0){const g=n-ini;if(g>0){w=g*c.rt/100;hwm*=(n-w)/n;n-=w;rtT+=w}}
     const LM=LT.mes[x.k], fx=LM?n0/LM.e0:0;
-    rows.push({k:x.k,t:x.t,r:x.r,rn,ap,w,n,n0,inv:c.cap+apT,lt:LM?{n:LM.n,g:LM.g,p:LM.p,uG:LM.uG*fx,uP:LM.uP*fx}:null})});
+    rows.push({k:x.k,t:x.t,r:x.r,rn,ap,w,fee,n,n0,inv:c.cap+apT,lt:LM?{n:LM.n,g:LM.g,p:LM.p,uG:LM.uG*fx,uP:LM.uP*fx}:null})});
   const nm=rows.length, mens=nm?(Math.pow(idx,1/nm)-1)*100:0, cagr=nm?(Math.pow(idx,12/nm)-1)*100:0;
   const lt=rows.reduce((a,r)=>{if(r.lt){a.n+=r.lt.n;a.g+=r.lt.g;a.p+=r.lt.p;a.uG+=r.lt.uG;a.uP+=r.lt.uP}return a},{n:0,g:0,p:0,uG:0,uP:0});
-  return {rows,n,apT,rtT,dd,cagr,mens,nm,idx,lt,ltAct:LT.activo,
+  return {rows,n,apT,rtT,feeT,dd,cagr,mens,nm,idx,lt,ltAct:LT.activo,
     nSim:rows.filter(r=>r.t==='sim').length,nReal:rows.filter(r=>r.t!=='sim').length,mPos:rows.filter(r=>r.rn>0).length}}
 
 function render(){
@@ -324,12 +327,17 @@ function render(){
     {l:'SALDO NETO HOY',v:usdA(R.n),c:R.n>=inv-R.rtT?1:-1,s:`aportaste ${usdA(inv)}${R.rtT?' · retiraste '+usdA(R.rtT):''}`},
     {l:'GANANCIA NETA',v:usd(gan),c:gan,s:`${pct(inv?gan/inv*100:0,0)} sobre lo aportado${R.rtT?' · incluye retiros':''}`},
     {l:'GANANCIA PROM. MES',v:usd(R.nm?gan/R.nm:0),c:gan,s:`promedio de ${R.nm} meses`},
-    {l:'RETORNO MENSUAL',v:pct(R.mens),c:R.mens,s:`neto · ${R.mPos} de ${R.nm} meses +`},
-    {l:'RETORNO ANUAL',v:pct(R.cagr,1),c:R.cagr,s:'neto, compuesto'},
+    {l:'RETORNO MENSUAL',v:pct(R.mens),c:R.mens,s:`${CFG.f>0?'neto de fee':'neto'} · ${R.mPos} de ${R.nm} meses +`},
+    {l:'RETORNO ANUAL',v:pct(R.cagr,1),c:R.cagr,s:CFG.f>0?'neto de fee, compuesto':'neto, compuesto'},
     {l:'PEOR CAÍDA',v:pct(R.dd,1),c:R.dd<0?-1:0,s:'neta, cierre a cierre de mes'}];
   $('kpis').innerHTML=K.map(k=>{const col=k.c==null?'var(--wht)':(k.c>0.0001?'var(--grn)':k.c<-0.0001?'var(--red)':'var(--wht)');
     return `<div class="kpi" style="border-top-color:${col}"><span class="l">${k.l}</span><span class="v" style="color:${col}">${k.v}</span><span class="s">${esc(k.s)}</span></div>`}).join('');
   const R0=CFG.rt>0?simular(Object.assign({},CFG,{rt:0})):null;
+  $('mdH').textContent=CFG.f>0?`Fee de ${nf(CFG.f)} % mensual, solo sobre ganancias nuevas (sobre el máximo anterior). El mes en curso va antes de fee.`:'Resultado completo de la cuenta modelo, sin fee.';
+  const fw=$('feeW'); fw.hidden=!(CFG.f>0);
+  if(CFG.f>0){const S0=simular(Object.assign({},CFG,{f:0}));
+    fw.innerHTML=`<table class="ct"><tr><td>Fee pagado</td><td class="down">−${usdA(R.feeT)}</td></tr><tr><td>Saldo neto hoy</td><td>${usdA(R.n)}</td></tr>
+      <tr class="sb y"><td>Sin fee (cuenta propia)</td><td>${usdA(S0.n)}</td></tr></table>`}
   curva(R,R0); anual(R);
   const LT=R.lt, lw=$('ltW');
   if(!R.ltAct){lw.innerHTML=`<b>LOTE MÍNIMO 0,10</b><br>El inicio elegido cae en meses reales: el efecto del lote ya está en el resultado real.`}
@@ -406,24 +414,24 @@ function curva(R,R0){
 function anual(R){
   /* % sobre el saldo de inicio del año más los aportes del año: así retorno − retiros = neto post retiro */
   const by={};R.rows.forEach(r=>{(by[r.k.slice(0,4)]=by[r.k.slice(0,4)]||[]).push(r)});
-  const hayR=R.rtT>0;
+  const hayR=R.rtT>0, hayF=CFG.f>0;
   const cel=(p,u,c)=>`<td class="${c||cls(p)}" style="font-weight:700">${pct(p,1)}<span class="u">${usd(u)}</span></td>`;
-  let h=`<thead><tr><th class="l">AÑO</th><th class="l">TRAMO</th><th>SALDO INICIO</th><th>APORTES</th><th>RETORNO NETO</th>${hayR?'<th>RETIROS</th><th>NETO POST RETIRO</th>':''}<th>SALDO FINAL</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th class="l">AÑO</th><th class="l">TRAMO</th><th>SALDO INICIO</th><th>APORTES</th>${hayF?'<th>FEE</th>':''}<th>RETORNO NETO</th>${hayR?'<th>RETIROS</th><th>NETO POST RETIRO</th>':''}<th>SALDO FINAL</th></tr></thead><tbody>`;
   let tB=CFG.cap;
   Object.keys(by).forEach(y=>{const a=by[y], t=[...new Set(a.map(r=>r.t))];
     const tr=t.includes('sim')&&t.length>1?'simulado + real':t.includes('sim')?'simulado':'real';
-    const curso=t.includes('curso'), ap=a.reduce((x,r)=>x+r.ap,0), w=a.reduce((x,r)=>x+r.w,0), ini=a[0].n0-a[0].ap, fin=a[a.length-1].n;
+    const curso=t.includes('curso'), fe=a.reduce((x,r)=>x+r.fee,0), ap=a.reduce((x,r)=>x+r.ap,0), w=a.reduce((x,r)=>x+r.w,0), ini=a[0].n0-a[0].ap, fin=a[a.length-1].n;
     const B=ini+ap, gan=fin+w-B;
     const m0=a[0].k.slice(5), m1=a[a.length-1].k.slice(5);
     const rg=(m0!=='01'?'desde '+MESES[+m0-1].toLowerCase():'')+(m1!=='12'?(m0!=='01'?' ':'')+'al '+MESES[+m1-1].toLowerCase()+(curso?' (en curso)':''):'');
-    h+=`<tr><td class="l" style="color:var(--amb);font-weight:700">${y} <span style="color:var(--mut);font-weight:400">${rg}</span></td><td class="tr" style="${tr==='real'?'color:var(--grn)':''}">${tr}</td><td>${usdA(ini)}</td><td>${ap?usdA(ap):'—'}</td>`+
+    h+=`<tr><td class="l" style="color:var(--amb);font-weight:700">${y} <span style="color:var(--mut);font-weight:400">${rg}</span></td><td class="tr" style="${tr==='real'?'color:var(--grn)':''}">${tr}</td><td>${usdA(ini)}</td><td>${ap?usdA(ap):'—'}</td>`+(hayF?(fe?`<td class="down" style="font-weight:700">−${nf(fe/B*100,1)} %<span class="u">−${usdA(fe)}</span></td>`:'<td>—</td>'):'')+
       cel(gan/B*100,gan)+(hayR?(w?`<td style="color:var(--yel);font-weight:700">−${nf(w/B*100,1)} %<span class="u">−${usdA(w)}</span></td>`:'<td>—</td>')+cel((gan-w)/B*100,gan-w):'')+
       `<td style="font-weight:700">${usdA(fin)}</td></tr>`});
   const inv=CFG.cap+R.apT, gan=R.n+R.rtT-inv;
-  h+=`<tr class="tot"><td class="l">TOTAL</td><td class="tr">${R.nm} meses</td><td>${usdA(CFG.cap)}</td><td>${R.apT?usdA(R.apT):'—'}</td>`+
+  h+=`<tr class="tot"><td class="l">TOTAL</td><td class="tr">${R.nm} meses</td><td>${usdA(CFG.cap)}</td><td>${R.apT?usdA(R.apT):'—'}</td>`+(hayF?`<td class="down">−${nf(R.feeT/inv*100,1)} %<span class="u">−${usdA(R.feeT)}</span></td>`:'')+
     cel(gan/inv*100,gan)+(hayR?`<td style="color:var(--yel)">−${nf(R.rtT/inv*100,0)} %<span class="u">−${usdA(R.rtT)}</span></td>`+cel((gan-R.rtT)/inv*100,gan-R.rtT):'')+`<td>${usdA(R.n)}</td></tr>`;
   $('yt').innerHTML=h+'</tbody>';
-  $('ytS').textContent=hayR?'% sobre el saldo de inicio del año + aportes · retorno neto − retiros = neto post retiro':'resultados netos · % sobre el saldo de inicio del año + aportes';
+  $('ytS').textContent=(hayF?`modo copiador · fee ${nf(CFG.f)} % ya descontado · `:'')+(hayR?'% sobre el saldo de inicio del año + aportes · retorno neto − retiros = neto post retiro':'resultados netos · % sobre el saldo de inicio del año + aportes');
 }
 
 /* ---------- Formulario, link y arranque ---------- */
@@ -434,11 +442,11 @@ function ajustaIni(){const [a,b]=rango();if(CFG.ini<a)CFG.ini=a;if(CFG.ini>b)CFG
   const Y=CFG.ini.slice(0,4);$('iniY').value=Y;
   $('iniM').innerHTML=MESN.map((m,i)=>{const k=Y+'-'+String(i+1).padStart(2,'0');return `<option value="${k.slice(5)}" ${k<a||k>b?'disabled':''}>${m}</option>`}).join('');
   $('iniM').value=CFG.ini.slice(5)}
-function guardar(){const q=`c=${CFG.cap}&i=${CFG.ini}&a=${CFG.ap}&af=${CFG.apf}&r=${CFG.rt}&rf=${CFG.rtf}`;setHash('#'+q)}
+function guardar(){const q=`m=${CFG.f}&c=${CFG.cap}&i=${CFG.ini}&a=${CFG.ap}&af=${CFG.apf}&r=${CFG.rt}&rf=${CFG.rtf}`;setHash('#'+q)}
 function cargarHash(){const h=new URLSearchParams(location.hash.slice(1));
-  if(h.get('c'))CFG.cap=+h.get('c')||CFG.cap; if(/^\d{4}-\d{2}$/.test(h.get('i')||''))CFG.ini=h.get('i');
+  if(h.get('m')==='0'||h.get('m')==='33')CFG.f=+h.get('m'); if(h.get('c'))CFG.cap=+h.get('c')||CFG.cap; if(/^\d{4}-\d{2}$/.test(h.get('i')||''))CFG.ini=h.get('i');
    if(h.get('a'))CFG.ap=+h.get('a'); if(h.get('r'))CFG.rt=+h.get('r'); if(FREQN[h.get('af')])CFG.apf=+h.get('af'); if(FREQN[h.get('rf')])CFG.rtf=+h.get('rf')}
-function marcaPer(){[['apF','apf'],['rtF','rtf']].forEach(([g,k])=>$(g).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===CFG[k])))}
+function marcaPer(){$('md').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===CFG.f));[['apF','apf'],['rtF','rtf']].forEach(([g,k])=>$(g).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===CFG[k])))}
 
 async function iniciar(){
   let R;try{R=await datosCliente()}catch(e){$('kpis').innerHTML='<div class="empty">No pude cargar los resultados. Intenta de nuevo en unos minutos.</div>';return}
@@ -447,13 +455,14 @@ async function iniciar(){
   $('iniY').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
   $('cap').value=CFG.cap;$('ap').value=CFG.ap;$('rt').value=CFG.rt;marcaPer();ajustaIni();
   const curso=SER.find(x=>x.t==='curso');
-  $('banner').innerHTML=`<span>SIMULADOR · PRIME CTRADER</span><span class="v">simulado ${mesL(a).toLowerCase()} – ${mesL(BTMES_FIN).toLowerCase()} · real desde ${mesL(R.desde).toLowerCase()}${curso?' · '+mesL(curso.k).toLowerCase()+' en curso':''}</span>`+($('banner').querySelector('.prev')||PUB&&!R.d&&location.protocol==='file:'?'<span class="prev">VISTA PREVIA LOCAL</span>':'');
-  $('src').innerHTML=`Meses de ${mesL(a).toLowerCase()} a ${mesL(BTMES_FIN).toLowerCase()}: histórico simulado. Desde ${mesL(R.desde).toLowerCase()}: resultados reales de la cuenta Prime cTrader, que se agregan solos con cada actualización de la mesa.${curso?` El mes en curso (${mesL(curso.k).toLowerCase()}) se muestra con su resultado a la fecha.`:''}`;
+  $('banner').innerHTML=`<span>SIMULADOR · PRIME CTRADER</span><span class="v">simulado ${mesL(a).toLowerCase()} – ${mesL(FIN_SIM()).toLowerCase()} · real desde ${mesL(R.desde).toLowerCase()}${curso?' · '+mesL(curso.k).toLowerCase()+' en curso':''}</span>`+($('banner').querySelector('.prev')||PUB&&!R.d&&location.protocol==='file:'?'<span class="prev">VISTA PREVIA LOCAL</span>':'');
+  $('src').innerHTML=`Meses de ${mesL(a).toLowerCase()} a ${mesL(FIN_SIM()).toLowerCase()}: histórico simulado. Desde ${mesL(R.desde).toLowerCase()}: resultados reales de la cuenta Prime cTrader, que se agregan solos con cada actualización de la mesa.${curso?` El mes en curso (${mesL(curso.k).toLowerCase()}) se muestra con su resultado a la fecha.`:''}`;
   render()}
-const BTMES_FIN=Object.keys(BTMES).slice(-1)[0];
+const FIN_SIM=()=>{const d=REAL&&REAL.desde||'2026-09';let y=+d.slice(0,4),m=+d.slice(5,7)-1;if(m<1){m=12;y--}return y+'-'+String(m).padStart(2,'0')};
 ['cap','ap','rt'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(leer,150)}));
 ['iniY','iniM'].forEach(id=>$(id).addEventListener('change',leer));
 [['apF','apf'],['rtF','rtf']].forEach(([g,k])=>$(g).querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{CFG[k]=+b.dataset.v;marcaPer();render()}));
+$('md').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{CFG.f=+b.dataset.v;marcaPer();render()});
 $('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('linkT').textContent='LINK COPIADO'}catch(e){$('linkT').textContent='COPIA LA URL'}setTimeout(()=>$('linkT').textContent='COPIAR LINK',1800)};
 
 let PASOS=[["mesa.html","MESA","var(--amb)"],["analisis.html#all","ANÁLISIS","var(--amb)"],["backtest.html","BACKTEST","var(--amb)"],["simulador.html","SIMULADOR","var(--amb)"]], PASO=3;
