@@ -6,7 +6,7 @@ Qué hace cada vez que corre:
   1. Descarga datos gratis de fuentes públicas (Yahoo Finance, FRED, OCDE, FMI, BIS, mindicador.cl).
   2. Calcula cambios del día, volatilidad normal (σ), señales y el modelo de recesión.
   3. Cifra todo con la clave de la Mesa (AES-256-GCM + PBKDF2, mismo formato que mesa_publicar.py).
-  4. Escribe monitor_datos.json (cifrado). El workflow hace el commit.
+  4. Escribe macro_datos.json (cifrado). El workflow hace el commit.
 
 Si una fuente falla, sigue con las demás y conserva el último dato bueno de esa fuente.
 Nunca escribe datos sin cifrar: si falta la clave, se detiene sin publicar nada.
@@ -16,8 +16,8 @@ import base64, datetime as dt, io, json, math, os, sys, time, zipfile
 import requests
 
 ITER = 200_000
-SALIDA = "monitor_datos.json"
-CACHE = "cache_ultimo.json.enc"       # último dato bueno por fuente (cifrado también)
+SALIDA = "macro_datos.json"
+CACHE = "macro_cache.enc"       # último dato bueno por fuente (cifrado también)
 UA = {"User-Agent": "Mozilla/5.0 (DoberwhiteMonitor; +https://www.doberwhite.com)"}
 AHORA = dt.datetime.now(dt.timezone.utc)
 LOG = []

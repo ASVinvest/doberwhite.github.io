@@ -374,7 +374,7 @@ footer .r{margin-left:auto;font-family:var(--mono)}
 
 <script>
 /* ============ Monitor Macro Global · Doberwhite · datos reales ============ */
-const URL_DATOS=(new URLSearchParams(location.search).get('datos'))||'https://raw.githubusercontent.com/ASVinvest/doberwhite-monitor-datos/main/monitor_datos.json';
+const URL_DATOS=(new URLSearchParams(location.search).get('datos'))||'https://raw.githubusercontent.com/ASVinvest/dw-macro-datos/main/macro_datos.json';
 const $=id=>document.getElementById(id);
 const ok=v=>v!==null&&v!==undefined&&!(typeof v==='number'&&isNaN(v));
 const f=(v,d=2)=>ok(v)?Number(v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';

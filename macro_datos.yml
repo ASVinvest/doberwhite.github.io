@@ -1,0 +1,45 @@
+name: Macro global - datos
+
+on:
+  schedule:
+    - cron: "7,37 * * * 1-5"
+    - cron: "7,37 21-23 * * 0"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Recargar también las fuentes mensuales (OCDE, FMI, BIS, FRED, Chile)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-global
+  cancel-in-progress: false
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar librerías
+        run: pip install "yfinance>=0.2.54" "requests>=2.31" "cryptography>=42" "pandas>=2.0"
+      - name: Descargar, calcular y cifrar
+        env:
+          MESA_CLAVE: ${{ secrets.MESA_CLAVE }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          FORZAR_TODO: ${{ inputs.forzar && '1' || '0' }}
+        run: python macro_actualizar.py
+      - name: Publicar (solo en este repositorio de datos)
+        run: |
+          git config user.name "macro-bot"
+          git config user.email "macro-bot@users.noreply.github.com"
+          git add macro_datos.json macro_cache.enc
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit --amend -m "Datos macro $(date -u +%Y-%m-%dT%H:%MZ)" || git commit -m "Datos macro"
+          git push --force
